@@ -14,7 +14,7 @@ function SocialFooter() {
 	return (
 		<>
 			<div className={`p-2 w-[90%] h-full md:w-full  mx-auto pb-5 md:pb-1 border-b ${isDark ? "border-[#252525]" : "border-gray-400"} md:border-none`}>
-				<h1 className={`text-sm pt-3 md:text-lg font-bold ${isDark ? "text-gray-300" : "text-gray-700"}`}>شبکه های اجتماعی</h1>
+				<h2 className={`text-sm pt-3 md:text-lg font-bold ${isDark ? "text-gray-300" : "text-gray-700"}`}>شبکه های اجتماعی</h2>
 				<div className={`flex items-center pt-5 gap-5 justify-start`}>
 					<Link
 						href={"https://t.me/KiarashEgh"}

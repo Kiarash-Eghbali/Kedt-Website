@@ -4,29 +4,39 @@ import { createContext, ReactNode, useContext, useEffect, useState } from "react
 const ViewContext = createContext<number | null>(null);
 
 export function ViewProvider({ children }: { children: ReactNode }) {
-  const [views, setViews] = useState(0);
-  const API = process.env.NEXT_PUBLIC_API_URL;
+	const [views, setViews] = useState<number>(0);
+	const apiBase = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
 
-  useEffect(() => {
-    if (!API) return;
-    const controller = new AbortController();
-    fetch(`${API}/reaction`, { credentials: "include", signal: controller.signal })
-      .then(async (res) => {
-        if (!res.ok) return;
-        const data = await res.json();
-        setViews(Number(data?.values?.views) || 0);
-      })
-      .catch((error: unknown) => {
-        if (error instanceof Error && error.name !== "AbortError") console.error("View count could not be loaded", error);
-      });
-    return () => controller.abort();
-  }, [API]);
+	useEffect(() => {
+		if (!apiBase) return;
+		const controller = new AbortController();
 
-  return <ViewContext.Provider value={views}>{children}</ViewContext.Provider>;
+		async function getViews() {
+			try {
+				const response = await fetch(`${apiBase}/reaction`, {
+					credentials: "include",
+					signal: controller.signal,
+				});
+				if (!response.ok) return;
+				const data = await response.json();
+				const count = Number(data?.values?.views);
+				if (Number.isFinite(count)) setViews(count);
+			} catch {
+				// Analytics are optional; the page should work if the API is offline.
+			}
+		}
+
+		void getViews();
+		return () => controller.abort();
+	}, [apiBase]);
+
+	return <ViewContext.Provider value={views}>{children}</ViewContext.Provider>;
 }
 
 export function useViewContext() {
-  const context = useContext(ViewContext);
-  if (context === null) throw new Error("useViewContext must be used within ViewProvider");
-  return context;
+	const context = useContext(ViewContext);
+	if (context === null) {
+		throw new Error("ViewContext must be used within ViewProvider");
+	}
+	return context;
 }

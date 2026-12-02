@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://kedt.ir";
-  return [
-    { url: base, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/about-me`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/contact-me`, changeFrequency: "monthly", priority: 0.7 },
-  ];
+	const lastModified = new Date();
+	return [
+		{ url: "https://kedt.ir", lastModified, changeFrequency: "monthly", priority: 1 },
+		{ url: "https://kedt.ir/about-me", lastModified, changeFrequency: "yearly", priority: 0.7 },
+		{ url: "https://kedt.ir/contact-me", lastModified, changeFrequency: "yearly", priority: 0.8 },
+	];
 }

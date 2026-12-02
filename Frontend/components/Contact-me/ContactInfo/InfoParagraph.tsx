@@ -7,7 +7,7 @@ function InfoParagraph() {
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 
 	return (
-		<div className="overflow-hidden  transition-all ">
+		<div className="contact-copy overflow-hidden transition-all ">
 			<p className={`text-[14px] w-[90%] md:w-full mx-auto md:mx-0 rounded-xl  mt-2 overflow-hidden transition-all duration-300  ${isOpen ? "max-h-[2000px]" : "max-h-20"} ${isDark ? "text-[#888888]" : "text-[#555555]"}`}>
 				برای ثبت پروژه یا همکاری، کافیه از طریق یکی از شبکه‌های اجتماعی زیر با من در ارتباط باشید و پس از دریافت پیام شما، در اولین فرصت پاسخ می‌دم و جلسه‌ی مشاوره رایگان برای بررسی ایده‌هاتون برگزار می‌کنم تا بتوانیم بهترین راه‌حل رو برای
 				پروژه‌تان پیدا کنیم. لطفاً قبل از ارسال پیام، حتماً موارد زیر رو مشخص کنید تا من بتوانم دقیق‌تر و سریع‌تر به شما پاسخ بدم: نوع پروژه که می‌تواند سایت شخصی، شرکتی، فروشگاهی، نمونه‌کار، وبلاگ یا هر نوع سایت دیگری باشد، بودجه‌ی مدنظر

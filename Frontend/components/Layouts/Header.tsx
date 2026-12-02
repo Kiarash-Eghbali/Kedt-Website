@@ -10,11 +10,12 @@ function Header() {
 	const { isDark } = useThemeContext();
 	return (
 		<>
-			<header className={`w-full fixed top-0 z-10 border-b  ${isDark ? "border-[#292929] bg-[#141414]" : "border-gray-200 bg-white"} px-8 py-3 flex items-center justify-between  `}>
+			<header className={`site-header w-full fixed top-0 z-10 border-b  ${isDark ? "border-[#292929] bg-[#141414]" : "border-gray-200 bg-white"} px-8 py-3 flex items-center justify-between  `}>
 				<div className="flex items-center justify-center">
 					<Link
 						href={"/"}
-						className="w-15 h-15  md:w-20 md:h-20"
+						aria-label="رفتن به صفحه اصلی KEDT"
+						className="w-15 h-15 md:w-20 md:h-20"
 					>
 						<Image
 							src={pic}

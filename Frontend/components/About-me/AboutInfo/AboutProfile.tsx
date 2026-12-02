@@ -7,7 +7,7 @@ function AboutProfile() {
 	const { isDark } = useThemeContext();
 	return (
 		<>
-			<div className={` w-[85%] mx-auto ${isDark ? "border border-[#444444] px-3 py-2 rounded-xl" : "border border-gray-300 px-3 py-2 rounded-xl"}  md:w-[90%]  flex items-center justify-center flex-col`}>
+			<div className={`about-profile w-[85%] mx-auto ${isDark ? "border border-[#444444] px-3 py-2 rounded-xl" : "border border-gray-300 px-3 py-2 rounded-xl"}  md:w-[90%]  flex items-center justify-center flex-col`}>
 				<Image
 					src={pic}
 					alt={"kedt-team-pic"}

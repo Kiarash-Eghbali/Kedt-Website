@@ -14,7 +14,9 @@ function Menu() {
 	return (
 		<>
 			<div
-				className={`z-20 md:hidden w-full h-55 rounded-md ${isOpen ? "translate-y-0" : "-translate-y-100"} transition-all duration-150 flex items-center gap-5 justify-top pt-6.5 flex-col fixed top-0 ${isDark ? "bg-[#151515] border-b border-[#252525] " : "bg-[whitesmoke] border-b border-gray-400"} `}
+				id="mobile-menu"
+				aria-hidden={!isOpen}
+				className={`mobile-menu z-20 md:hidden w-full h-55 rounded-md ${isOpen ? "translate-y-0 opacity-100" : "-translate-y-[150%] opacity-0 pointer-events-none"} transition-all duration-150 flex items-center gap-5 justify-top pt-6.5 flex-col fixed top-0 ${isDark ? "bg-[#151515] border-b border-[#252525] " : "bg-[whitesmoke] border-b border-gray-400"} `}
 			>
 				<div className={`w-full flex items-center px-8 justify-between`}>
 					<div className={`flex items-center justify-center gap-2`}>
@@ -62,9 +64,9 @@ function Menu() {
 					</button>
 				</div>
 
-				<Link href="/">خانه</Link>
-				<Link href={"/about-me"}>درباره من</Link>
-				<Link href={"/contact-me"}>تماس با من</Link>
+				<Link href="/" onClick={() => setIsOpen(false)}>خانه</Link>
+				<Link href={"/about-me"} onClick={() => setIsOpen(false)}>درباره من</Link>
+				<Link href={"/contact-me"} onClick={() => setIsOpen(false)}>تماس با من</Link>
 			</div>
 		</>
 	);

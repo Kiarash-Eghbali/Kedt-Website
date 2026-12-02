@@ -5,55 +5,82 @@ import { toast } from "react-toastify";
 import { useThemeContext } from "./ThemeContext";
 
 const ReactionContext = createContext<ReactionContextType | null>(null);
-const API = process.env.NEXT_PUBLIC_API_URL;
 
 export function ReactionProvider({ children }: { children: ReactNode }) {
-  const [likes, setLike] = useState(0);
-  const [dislikes, setDislike] = useState(0);
-  const { isDark } = useThemeContext();
+	const apiBase = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+	const [likes, setLike] = useState<number>(0);
+	const [dislikes, setDislike] = useState<number>(0);
+	const { isDark } = useThemeContext();
 
-  useEffect(() => {
-    if (!API) return;
-    const controller = new AbortController();
-    fetch(`${API}/reaction`, { credentials: "include", signal: controller.signal })
-      .then(async (res) => {
-        if (!res.ok) return;
-        const data = await res.json();
-        setLike(Number(data?.values?.likes) || 0);
-        setDislike(Number(data?.values?.dislikes) || 0);
-      })
-      .catch((error: unknown) => {
-        if (error instanceof Error && error.name !== "AbortError") console.error("Reaction data could not be loaded", error);
-      });
-    return () => controller.abort();
-  }, []);
+	useEffect(() => {
+		if (!apiBase) return;
+		const controller = new AbortController();
 
-  async function submitReaction(type: "like" | "dislike") {
-    if (!API) {
-      toast.info("سرویس ثبت واکنش در حال حاضر در دسترس نیست", { theme: isDark ? "dark" : "light" });
-      return;
-    }
-    try {
-      const res = await fetch(`${API}/reaction/${type}`, { method: "POST", credentials: "include" });
-      if (!res.ok) throw new Error("Reaction request failed");
-      const data = await res.json();
-      if (data?.code === "LIKED_OR_DISLIKE_BEFORE") {
-        toast.warning("قبلاً نظرت رو ثبت کردی", { theme: isDark ? "dark" : "light" });
-        return;
-      }
-      if (type === "like") setLike(Number(data?.value?.likes) || 0);
-      else setDislike(Number(data?.value?.dislikes) || 0);
-      toast.success(type === "like" ? "لایکت ثبت شد" : "نظرت ثبت شد", { theme: isDark ? "dark" : "light" });
-    } catch {
-      toast.error("ثبت واکنش انجام نشد؛ دوباره تلاش کن", { theme: isDark ? "dark" : "light" });
-    }
-  }
+		async function getValue() {
+			try {
+				const response = await fetch(`${apiBase}/reaction`, {
+					credentials: "include",
+					signal: controller.signal,
+				});
+				if (!response.ok) return;
+				const data = await response.json();
+				const nextLikes = Number(data?.values?.likes);
+				const nextDislikes = Number(data?.values?.dislikes);
+				if (Number.isFinite(nextLikes)) setLike(nextLikes);
+				if (Number.isFinite(nextDislikes)) setDislike(nextDislikes);
+			} catch {
+				// Reaction counts are progressive enhancement, not a page dependency.
+			}
+		}
 
-  return <ReactionContext.Provider value={{ likes, dislikes, likeFn: () => submitReaction("like"), dislikeFn: () => submitReaction("dislike") }}>{children}</ReactionContext.Provider>;
+		void getValue();
+		return () => controller.abort();
+	}, [apiBase]);
+
+	async function submitReaction(type: "like" | "dislike") {
+		if (!apiBase) {
+			toast.info("ثبت نظر در حال حاضر در دسترس نیست", { theme: isDark ? "dark" : "light" });
+			return;
+		}
+
+		try {
+			const response = await fetch(`${apiBase}/reaction/${type}`, {
+				method: "POST",
+				credentials: "include",
+			});
+			if (!response.ok) throw new Error("Reaction request failed");
+			const data = await response.json();
+
+			if (data.code === "LIKED_OR_DISLIKE_BEFORE") {
+				toast.warning("قبلاً نظرت رو ثبت کردی", { theme: isDark ? "dark" : "light" });
+				return;
+			}
+
+			const nextCount = type === "like" ? Number(data?.value?.likes) : Number(data?.value?.dislikes);
+			if (Number.isFinite(nextCount)) {
+				if (type === "like") setLike(nextCount);
+				else setDislike(nextCount);
+			}
+			toast.success(type === "like" ? "لایکت ثبت شد" : "نظرت ثبت شد", { theme: isDark ? "dark" : "light" });
+		} catch {
+			toast.error("ارتباط با سرور برقرار نشد؛ لطفاً دوباره تلاش کن", { theme: isDark ? "dark" : "light" });
+		}
+	}
+
+	const likeFn = () => submitReaction("like");
+	const dislikeFn = () => submitReaction("dislike");
+
+	return (
+		<ReactionContext.Provider value={{ likes, dislikes, likeFn, dislikeFn }}>
+			{children}
+		</ReactionContext.Provider>
+	);
 }
 
 export function useReactionContext() {
-  const context = useContext(ReactionContext);
-  if (!context) throw new Error("ReactionContext must be used within ReactionProvider");
-  return context;
+	const context = useContext(ReactionContext);
+	if (context === null) {
+		throw new Error("useReactionContext must be used within ReactionProvider");
+	}
+	return context;
 }

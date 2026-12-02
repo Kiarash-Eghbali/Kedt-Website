@@ -1,13 +1,10 @@
-"use client";
-import { useThemeContext } from "@/contexts/ThemeContext";
 import FAQItem from "./FAQItem";
 
 function FAQBox() {
-	const { isDark } = useThemeContext();
 	return (
 		<>
-			<section className={` flex items-center justify-center gap-5 flex-col`}>
-				<h1 className={`text-xl text-center ${isDark ? "text-[#888888] font-bold" : "text-gray-600 font-bold"}`}>سوالات متداول</h1>
+			<section className={`faq-list flex items-center justify-center gap-5 flex-col`}>
+				<h2 className="section-heading">سؤالات متداول</h2>
 				<FAQItem
 					title="چطور میتونم پروژه ثبت کنم ؟"
 					content="شما میتوانید با ارتباط با یکی از شبکه های اجتماعی بنده با من در تماس باشید و بنده پاسخگو هستم"
@@ -29,7 +26,7 @@ function FAQBox() {
                     content="در صورت نیاز پشتیبانی با شما هماهنگ خواهید کرد"
                 />
                 <FAQItem
-                    title="چطور مطمعن بشم سایت در گوگل دیده میشه ؟"
+                    title="چطور مطمئن بشم سایت در گوگل دیده میشه ؟"
                     content="با رعایت اصول سئو، تنظیم عنوان و توضیحات متا، سرعت بارگذاری و ساختار استاندارد، سایت شما برای گوگل بهینه می‌شه تا رتبه‌ی خوبی در نتایج جستجو داشته باشه."
                 />
 			</section>

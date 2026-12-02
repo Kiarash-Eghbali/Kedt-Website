@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Vazirmatn, Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Layouts/Header";
@@ -10,29 +10,62 @@ import { ReactionProvider } from "@/contexts/ReactionContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 import Menu from "@/components/Layouts/Headers/menu";
 
-const vazirMatn = Vazirmatn({ subsets: ["arabic"], display: "swap", preload: true, adjustFontFallback: true, variable: "--font-vazir" });
+const vazirMatn = Vazirmatn({ subsets: ["arabic"], display: "swap", preload: true, adjustFontFallback: true });
 const poppins = Poppins({ subsets: ["latin"], display: "swap", variable: "--font-poppins", weight: ["500"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kedt.ir"),
-  title: { default: "KEDT | طراحی و توسعه وب با کیارش اقبالی", template: "%s | KEDT" },
-  description: "KEDT؛ نمونه‌کارها، مهارت‌ها و خدمات طراحی و توسعه وب کیارش اقبالی با React، Next.js و TypeScript.",
-  category: "technology",
-  applicationName: "KEDT",
-  keywords: ["KEDT", "کیارش اقبالی", "طراحی سایت", "توسعه وب", "Next.js", "React", "TypeScript", "طراحی وبسایت"],
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", locale: "fa_IR", url: "https://kedt.ir", siteName: "KEDT", title: "KEDT | طراحی و توسعه وب", description: "نمونه‌کارها و معرفی خدمات طراحی و توسعه وب کیارش اقبالی." },
-  twitter: { card: "summary_large_image", title: "KEDT | طراحی و توسعه وب", description: "نمونه‌کارها و معرفی خدمات طراحی و توسعه وب کیارش اقبالی." },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+	metadataBase: new URL("https://kedt.ir"),
+	title: {
+		default: "KEDT | کیارش اقبالی، طراح و توسعه‌دهنده وب",
+		template: "%s | KEDT",
+	},
+	description: "وب‌سایت شخصی کیارش اقبالی؛ طراحی و توسعه وب‌سایت‌های مدرن، واکنش‌گرا و فروشگاهی با React، Next.js، TypeScript و WordPress.",
+	keywords: [
+		"کیارش اقبالی",
+		"KEDT",
+		"طراحی سایت",
+		"طراحی سایت فروشگاهی",
+		"طراحی سایت شرکتی",
+		"توسعه وب",
+		"طراحی سایت وردپرس",
+		"Next.js",
+		"React",
+	],
+	applicationName: "KEDT",
+	creator: "کیارش اقبالی",
+	alternates: { canonical: "/" },
+	openGraph: {
+		type: "website",
+		locale: "fa_IR",
+		url: "https://kedt.ir",
+		siteName: "KEDT",
+		title: "KEDT | کیارش اقبالی، طراح و توسعه‌دهنده وب",
+		description: "نمونه‌کارها، مهارت‌ها و خدمات طراحی و توسعه وب‌سایت توسط کیارش اقبالی.",
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: "KEDT | کیارش اقبالی",
+		description: "طراحی و توسعه وب‌سایت‌های مدرن، واکنش‌گرا و فروشگاهی.",
+	},
+	robots: {
+		index: true,
+		follow: true,
+		googleBot: { index: true, follow: true, "max-image-preview": "large" },
+	},
+};
+
+export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1,
+	themeColor: [
+		{ media: "(prefers-color-scheme: light)", color: "#f4f7ff" },
+		{ media: "(prefers-color-scheme: dark)", color: "#0b1020" },
+	],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
 	return (
-		<html
-			lang="fa"
-			dir="rtl"
-			className={`${vazirMatn.className} ${poppins.variable} h-full antialiased`}
-		>
+		<html lang="fa" dir="rtl" className={`${vazirMatn.className} ${poppins.variable} h-full antialiased`} suppressHydrationWarning>
 			<ThemeProvider>
 				<ToastContainer
 					position="top-center"

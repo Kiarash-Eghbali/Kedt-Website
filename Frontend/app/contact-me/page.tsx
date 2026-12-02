@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import FAQBox from "@/components/Contact-me/ContactFAQ/FAQBox";
 import ContactInfoBox from "@/components/Contact-me/ContactInfo/ContactInfoBox";
 
-export const metadata: Metadata = { title: "تماس با کیارش اقبالی", description: "برای همکاری، طراحی و توسعه وبسایت یا مطرح‌کردن پرسش‌های خود از راه‌های ارتباطی KEDT با کیارش اقبالی در تماس باشید.", alternates: { canonical: "/contact-me" } };
-
-function contactMe() {
-    return (
-        <>
-            <main className="md:w-[80%] mt-30 flex items-center justify-center flex-col gap-30 mx-auto">
-                <ContactInfoBox />
-                <FAQBox />
-            </main>
-        </>
-    )
+export const metadata: Metadata = {
+	title: "تماس با کیارش اقبالی",
+	description: "برای ثبت پروژه طراحی سایت، دریافت مشاوره و همکاری با کیارش اقبالی از راه‌های ارتباطی موجود استفاده کنید.",
+	alternates: { canonical: "/contact-me" },
 };
 
-export default contactMe;
+export default function ContactMePage() {
+	return (
+		<main className="page-main inner-page contact-page">
+			<ContactInfoBox />
+			<FAQBox />
+		</main>
+	);
+}

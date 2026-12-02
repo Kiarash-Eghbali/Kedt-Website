@@ -4,18 +4,14 @@ import PortfolioBox from "@/components/Home/PortfolioSection/PortfolioBox";
 import SkillInfoBox from "@/components/Home/SkillSection/SkillInfoBox";
 import LikeBox from "@/components/Home/LikeSection/LikeBox";
 
-function homePage() {
+export default function HomePage() {
 	return (
-		<>
-			<main className="md:w-[80%] flex items-center justify-center flex-col gap-30 mx-auto">
-				<InfoBox />
-				<CardInfoBox />
-				<PortfolioBox />
-				<SkillInfoBox />
-				<LikeBox />
-			</main>
-		</>
+		<main className="page-main home-page">
+			<InfoBox />
+			<CardInfoBox />
+			<PortfolioBox />
+			<SkillInfoBox />
+			<LikeBox />
+		</main>
 	);
 }
-
-export default homePage;

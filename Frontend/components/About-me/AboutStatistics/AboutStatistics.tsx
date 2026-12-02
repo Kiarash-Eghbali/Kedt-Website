@@ -8,7 +8,7 @@ function AboutStatistics() {
     const { isDark } = useThemeContext();
     return (
         <>
-            <section className={`grid grid-cols-1 md:grid-cols-2 md:gap-4 lg:grid-cols-4 pt-5 lg:gap-10`}>
+            <section className={`stats-grid grid grid-cols-1 md:grid-cols-2 md:gap-4 lg:grid-cols-4 pt-5 lg:gap-10`}>
                 <Statistics 
                     icon={faListCheck}
                     name="تعداد پروژه"

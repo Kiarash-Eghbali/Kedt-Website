@@ -15,32 +15,32 @@ function LikeCountBox() {
 
 	return (
 		<>
-			<div className={` flex items-center justify-center gap-2 px-3 py-2  ${isDark ? "bg-[#252525] rounded-xl" : "border border-[#dadada] bg-white rounded-xl"}`}>
+			<div className={`glass-chip flex items-center justify-center gap-2 px-3 py-2  ${isDark ? "bg-[#252525] rounded-xl" : "border border-[#dadada] bg-white rounded-xl"}`}>
 				<div className={`flex  items-center justify-center gap-1`}>
 					<FontAwesomeIcon
 						icon={faThumbsUp}
 						className={` ${isDark ? "text-xl text-green-500" : "text-xl text-green-500"} `}
 					/>
 				</div>
-				<h1 className={`text-xl ${poppins.className} ${isDark ? "" : "text-gray-600"}`}>{likes}</h1>
+				<span className={`text-xl ${poppins.className} ${isDark ? "" : "text-gray-600"}`}>{likes}</span>
 			</div>
-			<div className={` flex items-center justify-center gap-2 px-3 py-2  ${isDark ? "bg-[#252525] rounded-xl" : "border border-[#d1d1d1] bg-white rounded-xl"}`}>
+			<div className={`glass-chip flex items-center justify-center gap-2 px-3 py-2  ${isDark ? "bg-[#252525] rounded-xl" : "border border-[#d1d1d1] bg-white rounded-xl"}`}>
 				<div className={`flex items-center justify-center gap-1`}>
 					<FontAwesomeIcon
 						icon={faThumbsDown}
 						className={` ${isDark ? "text-xl text-red-500" : "text-xl text-red-500"} `}
 					/>
 				</div>
-				<h1 className={`text-xl ${poppins.className} ${isDark ? "" : "text-gray-600"}`}>{dislikes}</h1>
+				<span className={`text-xl ${poppins.className} ${isDark ? "" : "text-gray-600"}`}>{dislikes}</span>
 			</div>
-			<div className={` flex items-center justify-center gap-2 px-3 py-2  ${isDark ? "bg-[#252525] rounded-xl" : "border border-[#d1d1d1] bg-white rounded-xl"}`}>
+			<div className={`glass-chip flex items-center justify-center gap-2 px-3 py-2  ${isDark ? "bg-[#252525] rounded-xl" : "border border-[#d1d1d1] bg-white rounded-xl"}`}>
 				<div className={`flex items-center justify-center gap-1`}>
 					<FontAwesomeIcon
 						icon={faEye}
 						className={` ${isDark ? "text-xl text-blue-500" : "text-blue-500 text-xl"} `}
 					/>
 				</div>
-				<h1 className={`text-xl ${poppins.className} ${isDark ? "" : "text-gray-600"}`}>{views}</h1>
+				<span className={`text-xl ${poppins.className} ${isDark ? "" : "text-gray-600"}`}>{views}</span>
 			</div>
 		</>
 	);

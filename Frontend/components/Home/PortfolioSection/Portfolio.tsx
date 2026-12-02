@@ -7,7 +7,7 @@ function Portfolio({ image, title, body, link, className, languages, classLang, 
 		<>
 			<Link
 				href={link}
-				className={` group  ${className ? className : ""} m-1 my-10 flex items-right justify-center flex-col hover:-translate-y-0.75 transition-all duration-150`}
+				className={`glass-card portfolio-card group  ${className ? className : ""} m-1 my-10 flex items-right justify-center flex-col hover:-translate-y-0.75 transition-all duration-150`}
 			>
 				<div className="overflow-hidden mx-auto rounded-xl group-hover:scale-103 transition-all  duration-300">
 					<Image
@@ -15,7 +15,7 @@ function Portfolio({ image, title, body, link, className, languages, classLang, 
 						alt={title}
 						width={520}
 						height={320}
-						sizes="260px"
+						sizes="(max-width: 767px) 90vw, (max-width: 1023px) 42vw, 340px"
 						loading="lazy"
 						style={{ aspectRatio: "260/160" }} 
 						className="w-65 h-40 rounded-xl object-cover" 
@@ -28,11 +28,11 @@ function Portfolio({ image, title, body, link, className, languages, classLang, 
 							className={`${classLang ? classLang : ""} rounded-lg px-1 flex items-center justify-center  py-2  text-xs `}
 							key={index}
 						>
-							<h1 className="self-center">{lang}</h1>
+							<span className="self-center">{lang}</span>
 						</span>
 					))}
 				</div>
-				<h1 className={`text-xl font-bold mt-5`}>{title}</h1>
+				<h3 className={`text-xl font-bold mt-5`}>{title}</h3>
 				<p className={` ${classBody ? classBody : ""} text-md mt-5 h-40 w-[85%]`}>{body}</p>
 				<p className={` ${classBody ? classBody : ""} text-sm mt-5 underline`}>مشاهده سایت</p>
 			</Link>

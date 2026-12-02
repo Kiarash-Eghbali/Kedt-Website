@@ -5,7 +5,7 @@ import Timeline from "./Timeline";
 function AboutTimeline() {
     return (
         <>
-            <section className={`flex items-start mt-5 justify-center gap-5 flex-col`}>
+            <section className={`timeline-list flex items-start mt-5 justify-center gap-5 flex-col`}>
                 <Timeline
                     year={1403}
                     title="یادگیری وردپرس به صورت پیشرفته"

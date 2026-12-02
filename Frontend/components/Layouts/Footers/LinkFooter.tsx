@@ -7,7 +7,7 @@ function LinkFooter() {
 	return (
 		<>
 			<div className={`p-2 w-[90%] h-full  md:w-full mx-auto pb-5 md:pb-1 border-b ${isDark ? "border-[#252525]" : "border-gray-400"} md:border-none`}>
-				<h1 className={`text-sm pt-3 font-bold md:text-lg ${isDark ? "text-gray-300" : "text-gray-700"}`}>لینک های مهم</h1>
+				<h2 className={`text-sm pt-3 font-bold md:text-lg ${isDark ? "text-gray-300" : "text-gray-700"}`}>لینک های مهم</h2>
 				<div className="flex items-start pt-4 gap-1 justify-center flex-col">
 					<Link
 						href={"/"}

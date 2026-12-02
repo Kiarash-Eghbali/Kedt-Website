@@ -12,12 +12,21 @@ function FAQItem({ title, content, className }: FAQInterface) {
 	return (
 		<>
 			<div
+				role="button"
+				tabIndex={0}
+				aria-expanded={isOpen}
 				onClick={() => setIsOpen(!isOpen)}
-				className={`w-[95%]  mx-auto flex md:w-[70%] items-start px-1 py-3 rounded-md flex-col  ${isDark ? "bg-[#252525] " : "bg-[#eeeeee] border border-[#d1d1d1]"}`}
+				onKeyDown={(event) => {
+					if (event.key === "Enter" || event.key === " ") {
+						event.preventDefault();
+						setIsOpen((open) => !open);
+					}
+				}}
+				className={`faq-card w-[95%] mx-auto flex md:w-[85%] items-start px-1 py-3 rounded-md flex-col  ${isDark ? "bg-[#252525] " : "bg-[#eeeeee] border border-[#d1d1d1]"}`}
 			>
 				<div className={`${className ? className : ""} pt-3 self-start w-full flex items-center gap-3 px-1`}>
 					<div className={`flex items-center justify-between  w-full`}>
-						<h1 className={`text-xs md:text-lg select-none ${isDark ? "text-gray-300" : "text-[#252525]"}`}>{title}</h1>
+						<h3 className={`text-xs md:text-lg select-none ${isDark ? "text-gray-300" : "text-[#252525]"}`}>{title}</h3>
 						<span className="text-left pl-2 ">
 							<FontAwesomeIcon
 								icon={faArrowRight}
