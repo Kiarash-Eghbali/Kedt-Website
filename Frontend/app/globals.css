@@ -716,61 +716,61 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); }
 
 /* KEDT Fix4 — reaction controls, contact links and supplied brand assets */
 .site-brand-link {
-\twidth: auto;
-\tmin-width: 120px;
-\theight: 54px;
+	width: auto;
+	min-width: 120px;
+	height: 54px;
 }
 .site-header .site-brand-logo {
-\tdisplay: block;
-\twidth: auto !important;
-\theight: 48px !important;
-\tmax-width: 178px;
-\tmax-height: 48px !important;
-\tobject-fit: contain;
-\tfilter: drop-shadow(0 5px 12px rgba(34, 139, 230, .16));
+	display: block;
+	width: auto !important;
+	height: 48px !important;
+	max-width: 178px;
+	max-height: 48px !important;
+	object-fit: contain;
+	filter: drop-shadow(0 5px 12px rgba(34, 139, 230, .16));
 }
 .site-header .site-brand-link:hover .site-brand-logo {
-\ttransform: translateY(-1px) scale(1.025);
+	transform: translateY(-1px) scale(1.025);
 }
 
 /* No hover tooltip/text: the reaction controls communicate state visually. */
 .feedback-panel .reaction-actions { gap: 22px; }
 .feedback-panel .reaction-button {
-\tposition: relative;
-\tisolation: isolate;
-\tdisplay: inline-flex;
-\talign-items: center;
-\tjustify-content: center;
-\twidth: 58px;
-\theight: 58px;
-\tpadding: 0 !important;
-\tmin-width: 58px;
-\tborder: 1px solid var(--border) !important;
-\tborder-radius: 18px !important;
-\tbackground: linear-gradient(145deg, var(--surface-strong), var(--surface)) !important;
-\tcolor: var(--text-soft) !important;
-\tbox-shadow: 0 8px 24px rgba(35, 54, 110, .1);
-\ttransition: transform .22s var(--ease), border-color .22s ease, box-shadow .22s ease, color .22s ease;
+	position: relative;
+	isolation: isolate;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 58px;
+	height: 58px;
+	padding: 0 !important;
+	min-width: 58px;
+	border: 1px solid var(--border) !important;
+	border-radius: 18px !important;
+	background: linear-gradient(145deg, var(--surface-strong), var(--surface)) !important;
+	color: var(--text-soft) !important;
+	box-shadow: 0 8px 24px rgba(35, 54, 110, .1);
+	transition: transform .22s var(--ease), border-color .22s ease, box-shadow .22s ease, color .22s ease;
 }
 .feedback-panel .reaction-button::before {
-\tcontent: "";
-\tposition: absolute;
-\tinset: -1px;
-\tz-index: -1;
-\tborder-radius: inherit;
-\tpadding: 1px;
-\tbackground: linear-gradient(135deg, rgba(109,93,252,.65), rgba(34,184,207,.5), rgba(168,85,247,.55));
-\t-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-\t-webkit-mask-composite: xor;
-\tmask-composite: exclude;
-\topacity: .42;
-\ttransition: opacity .22s ease;
+	content: "";
+	position: absolute;
+	inset: -1px;
+	z-index: -1;
+	border-radius: inherit;
+	padding: 1px;
+	background: linear-gradient(135deg, rgba(109,93,252,.65), rgba(34,184,207,.5), rgba(168,85,247,.55));
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	opacity: .42;
+	transition: opacity .22s ease;
 }
 .feedback-panel .reaction-button svg { font-size: 1.3rem; transition: transform .22s ease; }
 .feedback-panel .reaction-button:hover {
-\ttransform: translateY(-3px);
-\tborder-color: transparent !important;
-\tbox-shadow: 0 12px 30px rgba(65, 92, 170, .2);
+	transform: translateY(-3px);
+	border-color: transparent !important;
+	box-shadow: 0 12px 30px rgba(65, 92, 170, .2);
 }
 .feedback-panel .reaction-button:hover::before { opacity: 1; }
 .feedback-panel .reaction-button:hover svg { transform: scale(1.12); }
@@ -780,91 +780,91 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); }
 
 /* Contact links: glass cards with a distinct but restrained accent per service. */
 .contact-social-card {
-\tposition: relative;
-\tisolation: isolate;
-\tdisplay: flex !important;
-\talign-items: center !important;
-\tjustify-content: flex-start !important;
-\tgap: 14px;
-\tmin-height: 92px;
-\tpadding: 15px 16px !important;
-\tborder-radius: 20px !important;
-\toverflow: hidden;
-\ttext-decoration: none !important;
-\ttransition: transform .24s var(--ease), border-color .24s ease, box-shadow .24s ease, background .24s ease;
+	position: relative;
+	isolation: isolate;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 14px;
+	min-height: 92px;
+	padding: 15px 16px !important;
+	border-radius: 20px !important;
+	overflow: hidden;
+	text-decoration: none !important;
+	transition: transform .24s var(--ease), border-color .24s ease, box-shadow .24s ease, background .24s ease;
 }
 .contact-social-card::before {
-\tcontent: "";
-\tposition: absolute;
-\tinset: 0 0 auto;
-\theight: 2px;
-\tz-index: -1;
-\tbackground: linear-gradient(90deg, transparent, var(--social-accent, var(--accent)), transparent);
-\topacity: .8;
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 2px;
+	z-index: -1;
+	background: linear-gradient(90deg, transparent, var(--social-accent, var(--accent)), transparent);
+	opacity: .8;
 }
 .contact-social-card::after {
-\tcontent: "";
-\tposition: absolute;
-\twidth: 130px;
-\theight: 130px;
-\ttop: -85px;
-\tleft: -45px;
-\tz-index: -1;
-\tborder-radius: 50%;
-\tbackground: var(--social-glow, rgba(109,93,252,.16));
-\tfilter: blur(28px);
-\tpointer-events: none;
+	content: "";
+	position: absolute;
+	width: 130px;
+	height: 130px;
+	top: -85px;
+	left: -45px;
+	z-index: -1;
+	border-radius: 50%;
+	background: var(--social-glow, rgba(109,93,252,.16));
+	filter: blur(28px);
+	pointer-events: none;
 }
 .contact-social-card:hover {
-\ttransform: translateY(-4px);
-\tborder-color: var(--social-accent, var(--accent)) !important;
-\tbox-shadow: 0 16px 38px rgba(42, 63, 130, .16);
-\tbackground: linear-gradient(135deg, var(--surface-hover), var(--surface-strong)) !important;
+	transform: translateY(-4px);
+	border-color: var(--social-accent, var(--accent)) !important;
+	box-shadow: 0 16px 38px rgba(42, 63, 130, .16);
+	background: linear-gradient(135deg, var(--surface-hover), var(--surface-strong)) !important;
 }
 .contact-social-icon {
-\tflex: 0 0 48px;
-\twidth: 48px;
-\theight: 48px;
-\tdisplay: inline-flex;
-\talign-items: center;
-\tjustify-content: center;
-\tborder-radius: 15px;
-\tborder: 1px solid color-mix(in srgb, var(--social-accent, var(--accent)) 35%, transparent);
-\tbackground: linear-gradient(145deg, color-mix(in srgb, var(--social-accent, var(--accent)) 18%, transparent), color-mix(in srgb, var(--social-accent, var(--accent-2)) 10%, transparent));
-\tcolor: var(--social-accent, var(--accent)) !important;
-\tbox-shadow: inset 0 1px rgba(255,255,255,.28), 0 6px 16px rgba(20,35,80,.08);
+	flex: 0 0 48px;
+	width: 48px;
+	height: 48px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 15px;
+	border: 1px solid color-mix(in srgb, var(--social-accent, var(--accent)) 35%, transparent);
+	background: linear-gradient(145deg, color-mix(in srgb, var(--social-accent, var(--accent)) 18%, transparent), color-mix(in srgb, var(--social-accent, var(--accent-2)) 10%, transparent));
+	color: var(--social-accent, var(--accent)) !important;
+	box-shadow: inset 0 1px rgba(255,255,255,.28), 0 6px 16px rgba(20,35,80,.08);
 }
 .contact-social-icon svg { font-size: 1.35rem; }
 .contact-social-content {
-\tmin-width: 0;
-\tflex: 1;
-\tdisplay: flex;
-\tflex-direction: column;
-\talign-items: flex-start;
-\tgap: 5px;
+	min-width: 0;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 5px;
 }
 .contact-social-label {
-\tmax-width: 100%;
-\tcolor: var(--text) !important;
-\tfont-size: .9rem;
-\tfont-weight: 800;
-\toverflow-wrap: anywhere;
-\ttext-align: start;
+	max-width: 100%;
+	color: var(--text) !important;
+	font-size: .9rem;
+	font-weight: 800;
+	overflow-wrap: anywhere;
+	text-align: start;
 }
 .contact-social-hint {
-\tcolor: var(--text-muted) !important;
-\tfont-size: .72rem;
-\tfont-weight: 500;
+	color: var(--text-muted) !important;
+	font-size: .72rem;
+	font-weight: 500;
 }
 .contact-social-arrow {
-\tflex: 0 0 auto;
-\tcolor: var(--text-muted);
-\tfont-size: .85rem;
-\ttransition: transform .2s ease, color .2s ease;
+	flex: 0 0 auto;
+	color: var(--text-muted);
+	font-size: .85rem;
+	transition: transform .2s ease, color .2s ease;
 }
 .contact-social-card:hover .contact-social-arrow {
-\tcolor: var(--social-accent, var(--accent));
-\ttransform: translate(-2px, -2px);
+	color: var(--social-accent, var(--accent));
+	transform: translate(-2px, -2px);
 }
 .contact-social-email { --social-accent: #e87955; --social-glow: rgba(232,121,85,.2); }
 .contact-social-telegram { --social-accent: #229ed9; --social-glow: rgba(34,158,217,.2); }
@@ -874,37 +874,37 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); }
 
 /* Supplied portrait: preserve its original vertical framing in the about card. */
 .about-profile-photo-frame {
-\twidth: min(100%, 190px);
-\taspect-ratio: 2 / 3;
-\tpadding: 4px;
-\tmargin: 0 auto;
-\tborder-radius: 24px;
-\tbackground: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
-\tbox-shadow: 0 14px 34px rgba(60, 83, 160, .2);
-\toverflow: hidden;
+	width: min(100%, 190px);
+	aspect-ratio: 2 / 3;
+	padding: 4px;
+	margin: 0 auto;
+	border-radius: 24px;
+	background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+	box-shadow: 0 14px 34px rgba(60, 83, 160, .2);
+	overflow: hidden;
 }
 .about-profile .about-profile-photo {
-\tdisplay: block;
-\twidth: 100% !important;
-\theight: 100% !important;
-\tpadding: 0 !important;
-\tborder: 0;
-\tborder-radius: 20px !important;
-\tobject-fit: cover;
-\tobject-position: center 36%;
-\tbackground: transparent !important;
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	padding: 0 !important;
+	border: 0;
+	border-radius: 20px !important;
+	object-fit: cover;
+	object-position: center 36%;
+	background: transparent !important;
 }
 .about-profile h1 { margin-top: 16px !important; }
 
 @media (max-width: 767px) {
-\t.site-brand-link { min-width: 100px; height: 46px; }
-\t.site-header .site-brand-logo {
-\t\theight: 40px !important;
-\t\tmax-height: 40px !important;
-\t\tmax-width: 138px;
-\t}
-\t.feedback-panel .reaction-button { width: 54px; height: 54px; min-width: 54px; }
-\t.contact-social-card { min-height: 84px; padding: 13px !important; gap: 11px; }
-\t.contact-social-icon { width: 44px; height: 44px; flex-basis: 44px; }
-\t.about-profile-photo-frame { width: min(100%, 172px); }
+	.site-brand-link { min-width: 100px; height: 46px; }
+	.site-header .site-brand-logo {
+		height: 40px !important;
+		max-height: 40px !important;
+		max-width: 138px;
+	}
+	.feedback-panel .reaction-button { width: 54px; height: 54px; min-width: 54px; }
+	.contact-social-card { min-height: 84px; padding: 13px !important; gap: 11px; }
+	.contact-social-icon { width: 44px; height: 44px; flex-basis: 44px; }
+	.about-profile-photo-frame { width: min(100%, 172px); }
 }
