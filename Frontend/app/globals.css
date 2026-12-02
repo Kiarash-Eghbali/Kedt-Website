@@ -610,3 +610,104 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); }
 		transition-duration: .01ms !important;
 	}
 }
+
+
+/* Follow-up polish: mobile hero title and glass social buttons */
+@media (max-width: 767px) {
+	.hero-card h1 {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		text-align: center;
+		white-space: nowrap;
+		font-size: clamp(1.4rem, 7.2vw, 2.3rem) !important;
+		line-height: 1.25;
+		letter-spacing: -.065em;
+	}
+}
+
+.social-links {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	flex-wrap: wrap;
+	gap: 14px;
+	padding-top: 18px;
+}
+
+.social-link {
+	position: relative;
+	isolation: isolate;
+	display: inline-flex;
+	width: 48px;
+	height: 48px;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	background: linear-gradient(135deg, var(--surface-strong), var(--surface));
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(155%);
+	backdrop-filter: blur(var(--glass-blur)) saturate(155%);
+	box-shadow: var(--shadow);
+	color: var(--accent) !important;
+	transition: transform .24s var(--ease), border-color .24s ease, box-shadow .24s ease, background .24s ease;
+}
+
+.social-link::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	border-radius: inherit;
+	background:
+		radial-gradient(circle at 20% 15%, rgba(109,93,252,.18), transparent 58%),
+		radial-gradient(circle at 85% 85%, rgba(34,184,207,.16), transparent 58%);
+	opacity: .85;
+	pointer-events: none;
+}
+
+.social-link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border: 1px solid transparent;
+	border-radius: inherit;
+	background: linear-gradient(135deg, rgba(109,93,252,.42), rgba(34,184,207,.3), rgba(168,85,247,.35)) border-box;
+	-webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	opacity: .65;
+	pointer-events: none;
+}
+
+.social-link svg {
+	position: relative;
+	z-index: 2;
+	font-size: 1.35rem;
+	color: var(--accent) !important;
+	transition: transform .24s ease, color .24s ease;
+}
+
+.social-link:nth-child(2) svg { color: var(--accent-2) !important; }
+.social-link:nth-child(3) svg { color: var(--accent-3) !important; }
+
+.social-link:hover {
+	transform: translateY(-4px);
+	border-color: rgba(109,93,252,.45);
+	box-shadow: var(--shadow-hover);
+	background: linear-gradient(135deg, var(--surface-hover), var(--surface));
+}
+
+.social-link:hover svg { transform: scale(1.1); }
+
+@media (prefers-reduced-motion: reduce) {
+	.social-link, .social-link svg { transition: none !important; }
+}
+
+.social-footer-column { border-color: var(--border) !important; }
+.social-footer-column h2 { color: var(--text) !important; }
+
+/* Preserve the full widescreen screenshot in the latest KEDT portfolio card. */
+.portfolio-card-kedt img { aspect-ratio: 2048 / 1157 !important; }

@@ -3,7 +3,7 @@ import { useThemeContext } from "@/contexts/ThemeContext";
 import Portfolio from "./Portfolio";
 import morvarid from "@/public/Screenshot (13).webp";
 import kedt_old from "@/public/Screenshot (17).webp";
-import kedt_new from "@/public/Screenshot (24).webp";
+import kedt_new from "@/public/kedt-current-site.webp";
 
 function PortfolioBox() {
 	const { isDark } = useThemeContext();
@@ -38,7 +38,7 @@ function PortfolioBox() {
 						body="یک وبسایت مدرن ساخته‌شده با Next.js، TypeScript و Tailwind CSS. شامل قابلیت تغییر تم تاریک/روشن، طراحی واکنش‌گرا و انیمیشن‌های روان."
 						link="https://kedt.ir"
 						languages={["Next Js", "Express Js", "Tailwindcss", "TypeScript", "React Js", "Node Js"]}
-						className={isDark ? "bg-[#202020] w-[85%] mx-auto px-5 py-3 rounded-lg text-[#999999]" : "border border-gray-400 w-[85%] mx-auto px-5 py-3 rounded-lg "}
+						className={isDark ? "portfolio-card-kedt bg-[#202020] w-[85%] mx-auto px-5 py-3 rounded-lg text-[#999999]" : "portfolio-card-kedt border border-gray-400 w-[85%] mx-auto px-5 py-3 rounded-lg "}
 						classLang={isDark ? "bg-[#333333] rounded-xl" : "bg-gray-200 rounded-xl"}
 						classBody={isDark ? "text-[#555555]" : "text-[#888888]"}
 					/>
