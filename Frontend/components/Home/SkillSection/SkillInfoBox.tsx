@@ -1,9 +1,8 @@
 
-import dynamic from "next/dynamic";
-
-const SkillInfo = dynamic(() => import("./SkillInfo"), {
-    ssr: false,
-});
+// SkillInfo is already a Client Component (it uses the theme context).
+// Importing it directly preserves the client boundary and avoids using
+// `ssr: false` from this Server Component.
+import SkillInfo from "./SkillInfo";
 
 function SkillInfoBox() {
     return (
