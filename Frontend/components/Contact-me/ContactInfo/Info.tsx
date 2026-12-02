@@ -9,7 +9,7 @@ function Info() {
 	const { isDark } = useThemeContext();
 	return (
 		<>
-            <div className={`contact-grid w-[90%] mx-auto md:w-full grid grid-cols-1 md:grid-cols-2 lg:flex items-center justify-center gap-5`}>
+            <div className="contact-grid w-[90%] mx-auto md:w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 items-stretch justify-center gap-4">
                 <Social 
                     icon={faEnvelope}
                     content="king.game.live89@gmail.com"
