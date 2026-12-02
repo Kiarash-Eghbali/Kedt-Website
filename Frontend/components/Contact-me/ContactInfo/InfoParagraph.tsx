@@ -1,43 +1,28 @@
 "use client";
-import { faCheck, faClock, faLightbulb, faWallet, faGlobe, faCode } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
-const projectDetails = [
-	{ icon: faCode, title: "نوع وب‌سایت", text: "شخصی، شرکتی، فروشگاهی، نمونه‌کار یا وبلاگ" },
-	{ icon: faWallet, title: "بودجه مدنظر", text: "حدود بودجه‌ای که برای اجرای پروژه در نظر گرفته‌اید" },
-	{ icon: faClock, title: "زمان تحویل", text: "زمان‌بندی مورد انتظار برای آماده‌شدن وب‌سایت" },
-	{ icon: faLightbulb, title: "ایده و نمونه مرجع", text: "طرح اولیه یا لینک سایت‌هایی که سبکشان را می‌پسندید" },
-	{ icon: faGlobe, title: "امکانات موردنیاز", text: "عضویت، فروشگاه، پرداخت آنلاین، پنل مدیریت یا قابلیت‌های اختصاصی" },
-];
+import { useThemeContext } from "@/contexts/ThemeContext";
+import { useState } from "react";
 
 function InfoParagraph() {
+	const { isDark } = useThemeContext();
+	const [isOpen, setIsOpen] = useState<boolean>(false);
+
 	return (
-		<div className="contact-copy contact-copy-editorial">
-			<div className="contact-copy-heading">
-				<span className="contact-copy-kicker">شروع یک همکاری خوب</span>
-				<h2>بیایید ایده‌تان را به یک وب‌سایت تبدیل کنیم.</h2>
-				<p>
-					برای ثبت پروژه یا شروع همکاری، از طریق یکی از راه‌های ارتباطی زیر پیام بدهید.
-					بعد از دریافت پیام، در اولین فرصت پاسخ می‌دهم و برای بررسی ایده‌تان یک جلسه مشاوره رایگان هماهنگ می‌کنیم.
-				</p>
-			</div>
-			<div className="contact-copy-checklist">
-				<h3><FontAwesomeIcon icon={faCheck} /> برای بررسی دقیق‌تر، این موارد را بفرستید:</h3>
-				<div className="contact-detail-grid">
-					{projectDetails.map((item) => (
-						<div className="contact-detail-item" key={item.title}>
-							<span className="contact-detail-icon"><FontAwesomeIcon icon={item.icon} /></span>
-							<span className="contact-detail-text">
-								<strong>{item.title}</strong>
-								<span>{item.text}</span>
-							</span>
-						</div>
-					))}
-				</div>
-			</div>
-			<p className="contact-copy-footer">
-				با همین اطلاعات اولیه می‌توانم نیازتان را بهتر بشناسم و راه‌حل و برآورد مناسب‌تری پیشنهاد بدهم.
+		<div className="contact-copy overflow-hidden transition-all ">
+			<p className={`text-[14px] w-[90%] md:w-full mx-auto md:mx-0 rounded-xl  mt-2 overflow-hidden transition-all duration-300  ${isOpen ? "max-h-[2000px]" : "max-h-20"} ${isDark ? "text-[#888888]" : "text-[#555555]"}`}>
+				برای ثبت پروژه یا همکاری، کافیه از طریق یکی از شبکه‌های اجتماعی زیر با من در ارتباط باشید و پس از دریافت پیام شما، در اولین فرصت پاسخ می‌دم و جلسه‌ی مشاوره رایگان برای بررسی ایده‌هاتون برگزار می‌کنم تا بتوانیم بهترین راه‌حل رو برای
+				پروژه‌تان پیدا کنیم. لطفاً قبل از ارسال پیام، حتماً موارد زیر رو مشخص کنید تا من بتوانم دقیق‌تر و سریع‌تر به شما پاسخ بدم: نوع پروژه که می‌تواند سایت شخصی، شرکتی، فروشگاهی، نمونه‌کار، وبلاگ یا هر نوع سایت دیگری باشد، بودجه‌ی مدنظر
+				برای پروژه، زمان موردنظر برای تحویل پروژه، هرگونه ایده یا طرح اولیه‌ای که در ذهن دارید، اگر نمونه‌کار یا سایت مشابهی مد نظر دارید که دوست دارید سایت شما شبیه به آن باشد، لینکش رو برای من بفرستید تا بتوانم دقیق‌تر متوجه سلیقه و نیاز
+				شما بشوم، همچنین اگر نیاز به امکانات خاصی مثل سیستم عضویت، فروشگاه اینترنتی، فرم‌های پیشرفته، دکمه‌های پرداخت، اتصال به درگاه بانکی، پنل مدیریت اختصاصی، یا هر ویژگی دیگری دارید، حتماً آن را هم در پیام خود ذکر کنید تا من بتوانم یک
+				برنامه‌ی دقیق و کامل برای شما طراحی کنم و تمام نیازهایتان را پوشش بدهم.
 			</p>
+			<div className="w-full flex items-center justify-center mt-3">
+				<button
+					className={`px-2 py-1 rounded-md transition-all duration-150 ${isDark ? "bg-blue-600 hover:bg-blue-700" : "bg-blue-400 text-white hover:bg-blue-500"}`}
+					onClick={() => setIsOpen(!isOpen)}
+				>
+					{isOpen ? "نمایش کمتر" : "نمایش بیشتر"}
+				</button>
+			</div>
 		</div>
 	);
 }
