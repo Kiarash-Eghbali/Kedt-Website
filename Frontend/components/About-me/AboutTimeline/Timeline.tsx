@@ -22,13 +22,18 @@ function Timeline({ year, title, content, className, classYear, classTitle, clas
                     </div>
                     <div className={`grid grid-cols-4 md:grid-cols-1 w-full`}>
                         <h3 className={`${classTitle ? classTitle : ""} col-span-3 text-xs md:text-xl ${isDark ? "text-gray-300" : "text-[#111111]"}`}>{title}</h3>
-                        <span className="text-left pl-2 md:hidden">
+                        <button
+                            type="button"
+                            className="about-timeline-toggle text-left pl-2 md:hidden"
+                            onClick={setOpenHandler}
+                            aria-expanded={isOpen}
+                            aria-label={isOpen ? "بستن توضیحات" : "نمایش توضیحات"}
+                        >
                             <FontAwesomeIcon
                                 icon={faArrowRight}
-                                onClick={setOpenHandler}
-                                className={`text-lg font-bold cursor-pointer ${isOpen ? "rotate-90" : ""} transition-all duration-150`}
+                                className={`text-lg font-bold ${isOpen ? "rotate-90" : ""} transition-all duration-150`}
                             />
-                        </span>
+                        </button>
                         <h2 className={`${classContent ? classContent : ""} hidden md:inline-block md:h-20 lg:h-15 text-sm pt-2 ${isDark ? "text-[#9e9e9e]" : "text-gray-700"}`}>{content}</h2>
                     </div>
                 </div>
