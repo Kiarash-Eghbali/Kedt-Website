@@ -4,7 +4,6 @@ import "./globals.css";
 import Header from "@/components/Layouts/Header";
 import Footer from "@/components/Layouts/Footer";
 import { ThemeProvider } from "@/contexts/ThemeContext";
-import { ViewProvider } from "@/contexts/ViewContext";
 import { ToastContainer } from "react-toastify";
 import { ReactionProvider } from "@/contexts/ReactionContext";
 import { MenuProvider } from "@/contexts/MenuContext";
@@ -86,16 +85,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                         draggable
                         pauseOnHover
                     />
-                    <ViewProvider>
-                        <ReactionProvider>
+                    <ReactionProvider>
                             <MenuProvider>
                                 <Menu />
                                 <Header />
                                 {children}
                                 <Footer />
                             </MenuProvider>
-                        </ReactionProvider>
-                    </ViewProvider>
+                    </ReactionProvider>
                 </ThemeProvider>
             </body>
         </html>

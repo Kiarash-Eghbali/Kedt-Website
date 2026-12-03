@@ -1,8 +1,9 @@
 interface ReactionContextType {
-    likes: number;
-    dislikes: number;
-    likeFn: () => Promise<void>;
-    dislikeFn: () => Promise<void>;
+	views: number;
+	likes: number;
+	dislikes: number;
+	likeFn: () => Promise<void>;
+	dislikeFn: () => Promise<void>;
 }
 
 export default ReactionContextType;

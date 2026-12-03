@@ -1,7 +1,6 @@
 "use client";
 import { useReactionContext } from "@/contexts/ReactionContext";
 import { useThemeContext } from "@/contexts/ThemeContext";
-import { useViewContext } from "@/contexts/ViewContext";
 import { faThumbsDown, faThumbsUp, faEye } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
@@ -10,8 +9,7 @@ const poppins = Poppins({ subsets: ["latin"], variable: "--font-poppins", weight
 
 function LikeCountBox() {
 	const { isDark } = useThemeContext();
-	const views = useViewContext();
-	const { likes, dislikes } = useReactionContext();
+	const { views, likes, dislikes } = useReactionContext();
 
 	return (
 		<>

@@ -1,106 +1,67 @@
+import { createHmac } from "node:crypto";
 import express, { type Request, type Response } from "express";
-import viewMiddleware from "../middlewares/viewMiddleware";
-import Reaction from "../models/Reaction";
-import { ipAddress } from "@vercel/functions";
+import { recordViewAndGetCounts, recordVoteAndGetCounts } from "../configs/db";
 
 const router = express.Router();
 
-// تابع helper برای گرفتن IP واقعی کاربر
 function getClientIp(req: Request): string {
-	try {
-		const ip = ipAddress(req as any);
-		if (ip) return ip;
-	} catch {
-		// ignore
-	}
-
 	const forwarded = req.headers["x-forwarded-for"];
-	if (forwarded) {
-		return forwarded.toString().split(",")[0].trim();
-	}
-
-	return req.ip || "unknown";
+	if (forwarded) return forwarded.toString().split(",")[0].trim();
+	return req.ip || req.socket.remoteAddress || "unknown";
 }
 
-router.get("/", viewMiddleware, async (req: Request, res: Response) => {
+function getVisitorHash(req: Request): string {
+	const secret = process.env.IP_HASH_SECRET;
+	if (!secret) throw new Error("IP_HASH_SECRET is not configured.");
+
+	return createHmac("sha256", secret).update(getClientIp(req)).digest("hex");
+}
+
+function sendDatabaseError(res: Response, error: unknown) {
+	console.error("KEDT REACTION DATABASE ERROR:", error);
+	const message = error instanceof Error ? error.message : "Unknown database error";
+	const isConfigurationError = message.includes("DATABASE_URL") || message.includes("IP_HASH_SECRET");
+	return res.status(isConfigurationError ? 503 : 500).json({
+		result: "server error",
+		code: isConfigurationError ? "DATABASE_NOT_CONFIGURED" : "DATABASE_ERROR",
+		statusCode: isConfigurationError ? 503 : 500,
+	});
+}
+
+router.get("/", async (req: Request, res: Response) => {
 	try {
-		const clientIp = getClientIp(req);
+		const visitorHash = getVisitorHash(req);
+		const values = await recordViewAndGetCounts(visitorHash);
 
-		if (!req.hasViewed) {
-			const ipExists = await Reaction.findOne({ ip: clientIp, type: "view" });
-			if (!ipExists) {
-				res.cookie("viewed", "true", {
-					secure: true,
-					maxAge: 10 * 24 * 60 * 60 * 1000,
-					sameSite: "none",
-				});
-				await Reaction.create({ type: "view", ip: clientIp });
-			}
-		}
-
-		const [views, likes, dislikes] = await Promise.all([
-			Reaction.countDocuments({ type: "view" }),
-			Reaction.countDocuments({ type: "like" }),
-			Reaction.countDocuments({ type: "dislike" }),
-		]);
-
-		res.json({ result: "success", code: "SUCCESSED", statusCode: 200, values: { views, likes, dislikes } });
+		return res.json({ result: "success", code: "SUCCESSED", statusCode: 200, values });
 	} catch (error) {
-		console.error("REACTION GET ERROR:", error);
-		res.status(500).json({ result: "server error", code: "SERVER_ERROR", statusCode: 500 });
+		return sendDatabaseError(res, error);
 	}
 });
 
-router.post("/like", async (req: Request, res: Response) => {
+async function submitVote(type: "like" | "dislike", req: Request, res: Response) {
 	try {
-		const clientIp = getClientIp(req);
-		const ipExists = await Reaction.findOne({ ip: clientIp, type: "like" });
-		const dislikeBefore = await Reaction.findOne({ ip: clientIp, type: "dislike" });
+		const visitorHash = getVisitorHash(req);
+		const values = await recordVoteAndGetCounts(type, visitorHash);
+		const inserted = values.inserted;
+		const value = type === "like" ? { likes: values.likes } : { dislikes: values.dislikes };
 
-		if (!ipExists && !dislikeBefore) {
-			await Reaction.create({ ip: clientIp, type: "like" });
-		} else {
-			const likes = await Reaction.countDocuments({ type: "like" });
+		if (!inserted) {
 			return res.status(200).json({
-				result: "liked or dislike before",
+				result: "liked or disliked before",
 				code: "LIKED_OR_DISLIKE_BEFORE",
 				statusCode: 200,
-				value: { likes },
+				value,
 			});
 		}
 
-		const likes = await Reaction.countDocuments({ type: "like" });
-		res.json({ result: "success", code: "SUCCESSED", statusCode: 200, value: { likes } });
+		return res.json({ result: "success", code: "SUCCESSED", statusCode: 200, value });
 	} catch (error) {
-		console.error("REACTION LIKE ERROR:", error);
-		res.status(500).json({ result: "server error", code: "SERVER_ERROR", statusCode: 500 });
+		return sendDatabaseError(res, error);
 	}
-});
+}
 
-router.post("/dislike", async (req: Request, res: Response) => {
-	try {
-		const clientIp = getClientIp(req);
-		const ipExists = await Reaction.findOne({ ip: clientIp, type: "dislike" });
-		const likeBefore = await Reaction.findOne({ ip: clientIp, type: "like" });
-
-		if (!ipExists && !likeBefore) {
-			await Reaction.create({ ip: clientIp, type: "dislike" });
-		} else {
-			const dislikes = await Reaction.countDocuments({ type: "dislike" });
-			return res.status(200).json({
-				result: "liked or dislike before",
-				code: "LIKED_OR_DISLIKE_BEFORE",
-				statusCode: 200,
-				value: { dislikes },
-			});
-		}
-
-		const dislikes = await Reaction.countDocuments({ type: "dislike" });
-		res.json({ result: "success", code: "SUCCESSED", statusCode: 200, value: { dislikes } });
-	} catch (error) {
-		console.error("REACTION DISLIKE ERROR:", error);
-		res.status(500).json({ result: "server error", code: "SERVER_ERROR", statusCode: 500 });
-	}
-});
+router.post("/like", (req, res) => submitVote("like", req, res));
+router.post("/dislike", (req, res) => submitVote("dislike", req, res));
 
 export default router;
