@@ -1,0 +1,97 @@
+---
+title: "ساخت فرم تماس Full Stack با React، Express و MongoDB"
+description: "یک مسیر کامل از فرم React تا API اکسپرس و ذخیره اطلاعات در MongoDB؛ با اعتبارسنجی، وضعیت ارسال و مدیریت خطا."
+date: "2026-12-04"
+category: "Full Stack"
+tags: [React, Express.js, MongoDB, Full Stack, API]
+cover: "/blog/covers/fullstack-form.svg"
+featured: false
+published: true
+---
+
+## معماری ساده فرم تماس
+
+فرم تماس نمونه خوبی برای فهم ارتباط فرانت‌اند و بک‌اند است. کاربر نام، ایمیل و پیام را وارد می‌کند؛ React داده را ارسال می‌کند؛ Express درخواست را اعتبارسنجی می‌کند و MongoDB آن را ذخیره می‌کند. هیچ‌وقت به اعتبارسنجی سمت مرورگر اکتفا نکن.
+
+## ۱. مدل داده را مشخص کن
+
+برای شروع می‌توان سندی با فیلدهای زیر در نظر گرفت:
+
+```js
+{
+  name: "Kiarash",
+  email: "hello@example.com",
+  message: "I want to build a website",
+  createdAt: new Date()
+}
+```
+
+در پروژه واقعی، schema باید محدودیت طول و قالب را تعریف کند و فیلدهای غیرمنتظره را نپذیرد.
+
+## ۲. ساخت endpoint در Express
+
+```js
+const express = require("express");
+const router = express.Router();
+const Contact = require("../models/contact");
+
+router.post("/", async (req, res, next) => {
+  try {
+    const { name, email, message } = req.body ?? {};
+    if (!name || !email || !message) {
+      return res.status(400).json({ error: "همه فیلدها الزامی هستند" });
+    }
+    const contact = await Contact.create({
+      name: String(name).trim(),
+      email: String(email).trim().toLowerCase(),
+      message: String(message).trim(),
+    });
+    return res.status(201).json({ data: { id: contact.id } });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+module.exports = router;
+```
+
+این نمونه برای آموزش جریان درخواست است؛ قبل از انتشار، schema validation، محدودیت طول، rate limit و محافظت در برابر spam را اضافه کن.
+
+## ۳. ارسال داده از React
+
+```tsx
+async function submitContact(payload: ContactForm) {
+  const response = await fetch(`${API_URL}/api/contacts`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error ?? "ارسال پیام ناموفق بود");
+  return result;
+}
+```
+
+در رابط کاربری، هنگام ارسال دکمه را غیرفعال کن تا درخواست تکراری ایجاد نشود. پس از موفقیت پیام واضح نشان بده و فرم را پاک کن؛ در خطا، ورودی‌های کاربر را حفظ کن.
+
+## ۴. وضعیت‌های رابط کاربری
+
+یک فرم قابل اعتماد حداقل چهار حالت دارد: آماده، در حال ارسال، موفق و ناموفق. برای فیلدها label واقعی قرار بده، خطای هر فیلد را نزدیک خودش نشان بده و فقط به رنگ برای انتقال خطا متکی نباش.
+
+## ۵. نکات امنیت و کیفیت
+
+- CORS را به دامنه فرانت‌اند محدود کن.
+- اطلاعات را در سمت سرور اعتبارسنجی کن.
+- متن ورودی را در صفحه بعدی بدون escape نمایش نده.
+- روی endpoint محدودیت تعداد درخواست بگذار.
+- از متغیر محیطی برای connection string دیتابیس استفاده کن.
+- ایمیل یا اطلاعات شخصی را در لاگ عمومی ثبت نکن.
+
+## ۶. تست سناریوها
+
+یک پیام معتبر، ایمیل نامعتبر، فیلد خالی، پیام بسیار طولانی و قطع اتصال دیتابیس را تست کن. همچنین بررسی کن که ارسال دوباره پیام در اثر کلیک سریع، تجربه بدی ایجاد نکند.
+
+## جمع‌بندی
+
+فرم تماس Full Stack فقط یک input و دکمه نیست؛ یک جریان کامل داده است. وقتی مرزهای فرانت‌اند، API و دیتابیس روشن باشند، توسعه و تست هر بخش ساده‌تر می‌شود.

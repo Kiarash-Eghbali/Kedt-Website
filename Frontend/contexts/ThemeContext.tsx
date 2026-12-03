@@ -27,14 +27,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 		} catch {
 			// Theme switching still works for the current session.
 		}
+		// The root layout owns the only body element. Keep its theme in sync.
+		document.body.dataset.theme = isDark ? "dark" : "light";
 	}, [hasLoadedTheme, isDark]);
 
 	return (
-		<body className="site-shell" data-theme={isDark ? "dark" : "light"}>
-			<ThemeContext.Provider value={{ isDark, setIsDark }}>
-				{children}
-			</ThemeContext.Provider>
-		</body>
+		<ThemeContext.Provider value={{ isDark, setIsDark }}>
+			{children}
+		</ThemeContext.Provider>
 	);
 }
 

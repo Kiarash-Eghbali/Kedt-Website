@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 		default: "KEDT | کیارش اقبالی، طراح و توسعه‌دهنده وب",
 		template: "%s | KEDT",
 	},
-	description: "وب‌سایت شخصی کیارش اقبالی؛ طراحی و توسعه وب‌سایت‌های مدرن، واکنش‌گرا و فروشگاهی با React، Next.js، TypeScript و WordPress.",
+	description: "وب‌سایت شخصی کیارش اقبالی؛ طراحی و توسعه وب‌سایت‌های مدرن با React، Next.js، TypeScript، Node.js و Express.js، همراه با راهکارهای WordPress و WooCommerce.",
 	keywords: [
 		"کیارش اقبالی",
 		"KEDT",
@@ -30,6 +30,13 @@ export const metadata: Metadata = {
 		"طراحی سایت وردپرس",
 		"Next.js",
 		"React",
+		"Node.js",
+		"Express.js",
+		"REST API",
+		"MySQL",
+		"MongoDB",
+		"WooCommerce",
+		"SEO",
 	],
 	applicationName: "KEDT",
 	creator: "کیارش اقبالی",
@@ -40,7 +47,7 @@ export const metadata: Metadata = {
 		url: "https://kedt.ir",
 		siteName: "KEDT",
 		title: "KEDT | کیارش اقبالی، طراح و توسعه‌دهنده وب",
-		description: "نمونه‌کارها، مهارت‌ها و خدمات طراحی و توسعه وب‌سایت توسط کیارش اقبالی.",
+		description: "نمونه‌کارها، مهارت‌ها و خدمات طراحی و توسعه وب‌سایت با فناوری‌های مدرن فرانت‌اند، بک‌اند و فروشگاه اینترنتی.",
 	},
 	twitter: {
 		card: "summary_large_image",
@@ -64,31 +71,33 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-	return (
-		<html lang="fa" dir="rtl" className={`${vazirMatn.className} ${poppins.variable} h-full antialiased`} suppressHydrationWarning>
-			<ThemeProvider>
-				<ToastContainer
-					position="top-center"
-					autoClose={3000}
-					hideProgressBar={false}
-					newestOnTop
-					closeOnClick
-					rtl={true}
-					pauseOnFocusLoss
-					draggable
-					pauseOnHover
-				/>
-				<ViewProvider>
-					<ReactionProvider>
-						<MenuProvider>
-							<Menu />
-							<Header />
-							{children}
-							<Footer />
-						</MenuProvider>
-					</ReactionProvider>
-				</ViewProvider>
-			</ThemeProvider>
-		</html>
-	);
+    return (
+        <html lang="fa" dir="rtl" className={`${vazirMatn.className} ${poppins.variable} h-full antialiased`} suppressHydrationWarning>
+            <body className="site-shell" data-theme="light">
+                <ThemeProvider>
+                    <ToastContainer
+                        position="top-center"
+                        autoClose={3000}
+                        hideProgressBar={false}
+                        newestOnTop
+                        closeOnClick
+                        rtl={true}
+                        pauseOnFocusLoss
+                        draggable
+                        pauseOnHover
+                    />
+                    <ViewProvider>
+                        <ReactionProvider>
+                            <MenuProvider>
+                                <Menu />
+                                <Header />
+                                {children}
+                                <Footer />
+                            </MenuProvider>
+                        </ReactionProvider>
+                    </ViewProvider>
+                </ThemeProvider>
+            </body>
+        </html>
+    );
 }

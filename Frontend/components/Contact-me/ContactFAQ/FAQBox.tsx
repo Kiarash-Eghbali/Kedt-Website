@@ -19,7 +19,7 @@ function FAQBox() {
                 />
                 <FAQItem
                     title="با چه تکنولوژی هایی کار میکنی ؟"
-                    content="React js, Next js, Node js, Express js, Wordpress, Php, Laravel بسته به نیاز پروژه بهترین رو انتخاب میکنم"
+                    content="React، Next.js، Node.js، Express.js، WordPress و WooCommerce را متناسب با نیاز پروژه انتخاب می‌کنم."
                 />
                 <FAQItem
                     title="بعد از تحویل, پشتیبانی میکنید ؟"

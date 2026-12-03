@@ -1,0 +1,72 @@
+---
+title: "ساخت Design System سبک با Tailwind CSS و React"
+description: "با تعریف رنگ، فاصله، تایپوگرافی و کامپوننت‌های قابل استفاده مجدد، رابط کاربری منسجم‌تری در پروژه React بساز."
+date: "2026-12-04"
+category: "Frontend"
+tags: [Tailwind CSS, React, UI, Design System]
+cover: "/blog/covers/tailwind-system.svg"
+featured: false
+published: true
+---
+
+## چرا به Design System نیاز داریم؟
+
+وقتی هر دکمه و کارت در هر صفحه جداگانه طراحی شود، ظاهر محصول به‌مرور ناهماهنگ می‌شود. Design System لازم نیست از روز اول مجموعه‌ای بزرگ از مستندات باشد؛ می‌تواند از چند تصمیم تکرارشونده درباره رنگ، فاصله، تایپوگرافی و کامپوننت شروع شود.
+
+## ۱. توکن‌های طراحی را مشخص کن
+
+ابتدا رنگ‌های اصلی، سطح پس‌زمینه، رنگ متن، فاصله‌ها و شعاع گوشه‌ها را تعیین کن. این تصمیم‌ها باید در کل پروژه قابل استفاده مجدد باشند.
+
+```css
+:root {
+  --color-brand: 99 102 241;
+  --color-accent: 34 211 238;
+  --radius-card: 1.25rem;
+  --space-section: 4rem;
+}
+```
+
+## ۲. از کلاس‌های utility برای ساخت الگو استفاده کن
+
+Tailwind CSS کمک می‌کند استایل‌ها نزدیک markup باشند و تغییر سریع انجام شود. اما اگر یک ترکیب کلاس در چندین بخش تکرار می‌شود، بهتر است آن را به یک کامپوننت معنی‌دار تبدیل کنی.
+
+```tsx
+type ButtonProps = {
+  children: React.ReactNode;
+  variant?: "primary" | "secondary";
+};
+
+export function Button({ children, variant = "primary" }: ButtonProps) {
+  const base = "inline-flex items-center justify-center rounded-xl px-5 py-3 font-semibold transition";
+  const styles = variant === "primary"
+    ? "bg-indigo-600 text-white hover:bg-indigo-500"
+    : "border border-slate-300 text-slate-800 hover:bg-slate-100";
+
+  return <button className={`${base} ${styles}`}>{children}</button>;
+}
+```
+
+## ۳. کامپوننت را بر اساس معنا بساز
+
+کامپوننتی مثل `PrimaryButton` یا `ProductCard` مفهوم دارد. کامپوننتی که فقط چند div را بدون قرارداد مشخص بسته‌بندی کند ممکن است ارزش زیادی اضافه نکند. API کامپوننت را کوچک و قابل فهم نگه دار.
+
+## ۴. وضعیت‌های تعاملی را فراموش نکن
+
+برای هر کامپوننت حالت hover، focus-visible، disabled، loading و خطا را بررسی کن. رابط کاربری باید با کیبورد قابل استفاده باشد و focus واضحی داشته باشد. رنگ تنها نشانه وضعیت نباشد.
+
+## ۵. ریسپانسیو را از ابتدا طراحی کن
+
+به‌جای اینکه فقط نسخه دسکتاپ را کوچک کنی، breakpointها را بر اساس محتوای واقعی انتخاب کن. کارت‌ها، فرم‌ها و منوها را روی عرض موبایل تست کن و از overflow افقی ناخواسته جلوگیری کن.
+
+## چک‌لیست Design System
+
+- [ ] توکن‌های رنگ، فاصله و radius
+- [ ] تایپوگرافی و مقیاس heading
+- [ ] دکمه و فرم قابل استفاده مجدد
+- [ ] کارت‌ها و الگوهای layout
+- [ ] focus و وضعیت disabled
+- [ ] تست موبایل و حالت تیره/روشن
+
+## جمع‌بندی
+
+Tailwind سرعت ساخت UI را بالا می‌برد، اما انسجام محصول از تصمیم‌های طراحی تکرارپذیر می‌آید. با چند توکن و کامپوننت پرکاربرد شروع کن و Design System را هم‌زمان با رشد محصول توسعه بده.

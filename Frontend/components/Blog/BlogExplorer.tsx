@@ -15,7 +15,7 @@ function BlogCard({ post, featured = false }: { post: BlogPostSummary; featured?
     return (
         <article className={`blog-card ${featured ? "blog-card-featured" : ""}`}>
             <Link href={`/blog/${post.slug}`} className="blog-card-link" aria-label={`مطالعه مقاله ${post.title}`}>
-                <div className="blog-card-cover" style={{ backgroundImage: `url("${post.cover}")` }}>
+                <div className="blog-card-cover" role="img" aria-label={`تصویر مقاله: ${post.title}`} style={{ backgroundImage: `url("${post.cover}")` }}>
                     <span className="blog-category-pill">{post.category}</span>
                     {featured && <span className="blog-featured-pill">مقاله منتخب</span>}
                 </div>

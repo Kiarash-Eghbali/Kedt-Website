@@ -35,6 +35,9 @@ function toPost(slug: string, source: string): BlogPost {
     for (const key of ["title", "description", "date", "category"]) {
         if (!metadata[key]) throw new Error(`"${slug}" is missing "${key}".`);
     }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(metadata.date!)) {
+        throw new Error(`"${slug}" has an invalid date; expected YYYY-MM-DD.`);
+    }
     return {
         slug,
         title: metadata.title!,
@@ -55,10 +58,17 @@ export function getAllPosts(): BlogPostSummary[] {
 
     for (const file of fs.readdirSync(CONTENT_DIRECTORY).filter((entry) => entry.endsWith(".mdx"))) {
         const slug = file.slice(0, -4);
-        const source = fs.readFileSync(path.join(CONTENT_DIRECTORY, file), "utf8");
-        const { metadata } = parseFrontmatter(source);
-        if (metadata.published !== "true") continue;
-        posts.push(toPost(slug, source));
+        if (!VALID_SLUG.test(slug)) continue;
+
+        try {
+            const source = fs.readFileSync(path.join(CONTENT_DIRECTORY, file), "utf8");
+            const { metadata } = parseFrontmatter(source);
+            if (metadata.published !== "true") continue;
+            posts.push(toPost(slug, source));
+        } catch (error) {
+            // One malformed article should not make the entire blog unavailable.
+            console.error(`[KEDT Blog] Skipping invalid article "${file}":`, error);
+        }
     }
 
     return posts.sort((a, b) => b.date.localeCompare(a.date)).map((post) => ({
