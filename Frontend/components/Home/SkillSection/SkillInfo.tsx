@@ -2,7 +2,7 @@
 
 import Skill from "./Skill";
 import {
-    SiHtml5, SiCss3, SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiTailwindcss,
+    SiHtml5, SiCss, SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiTailwindcss,
     SiNodedotjs, SiExpress, SiMysql, SiMongodb, SiWordpress, SiWoocommerce,
 } from "react-icons/si";
 import { FaSearch } from "react-icons/fa";
@@ -14,7 +14,7 @@ const skillGroups = [
         description: "ساخت رابط‌های کاربری مدرن، سریع و واکنش‌گرا",
         skills: [
             { name: "HTML5", icon: SiHtml5, color: "skill-color-html" },
-            { name: "CSS3", icon: SiCss3, color: "skill-color-css" },
+            { name: "CSS3", icon: SiCss, color: "skill-color-css" },
             { name: "JavaScript", icon: SiJavascript, color: "skill-color-js" },
             { name: "TypeScript", icon: SiTypescript, color: "skill-color-ts" },
             { name: "React", icon: SiReact, color: "skill-color-react" },
