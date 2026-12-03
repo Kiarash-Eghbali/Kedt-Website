@@ -4,7 +4,7 @@ import ContactInfoBox from "@/components/Contact-me/ContactInfo/ContactInfoBox";
 
 export const metadata: Metadata = {
 	title: "تماس با کیارش اقبالی",
-	description: "برای ثبت پروژه طراحی سایت، دریافت مشاوره و همکاری با کیارش اقبالی از راه‌های ارتباطی موجود استفاده کنید.",
+	description: "برای شروع همکاری، ثبت پروژه طراحی سایت، ساخت فروشگاه اینترنتی یا توسعه راهکارهای اختصاصی با کیارش اقبالی از این صفحه استفاده کنید.",
 	alternates: { canonical: "/contact-me" },
 };
 
