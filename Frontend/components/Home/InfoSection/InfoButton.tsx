@@ -21,7 +21,7 @@ function InfoButton() {
                      ? "bg-[#252525] p-2 px-5 rounded-md text-sm md:text-lg hover:bg-blue-600 transition-all duration-150" 
                      : "bg-blue-500 p-2 px-5 rounded-md text-sm md:text-lg hover:bg-blue-600 transition-all duration-150 text-white"
                      
-                }>تماس با من</Link>
+                }>درخواست پروژه</Link>
                 <button onClick={() => scrollToSection("portfolio")} className={isDark 
                     ? "border bg-[#151515] border-[#252525] p-2 px-5 rounded-md text-sm md:text-lg hover:bg-[#252525] transition-all duration-150" 
                     : "border bg-white border-gray-600 p-2 px-5 rounded-md text-sm md:text-lg hover:bg-gray-100 text-gray-600 transition-all duration-150"

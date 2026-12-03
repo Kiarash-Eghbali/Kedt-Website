@@ -9,9 +9,9 @@ function InfoBox() {
 					<h2 className="text-xs font-[poppins]">Full Stack Developer</h2>
 				</div>
 				<h1 id="hero-title" className="pt-7 font-[poppins]">Kiarash Eghbali</h1>
-				<p className="font-bold md:text-2xl">طراح و توسعه‌دهنده وب‌سایت‌های مدرن</p>
-				<p className="text-sm md:text-base mt-5 m-1 w-[70%] text-center">
-					من کیارش اقبالی، توسعه‌دهنده فول‌استک ۱۶ ساله از ایرانم. با JavaScript، TypeScript، React، Next.js، Node.js و Express.js کار می‌کنم و به ساخت تجربه‌های دیجیتال تمیز و کاربردی علاقه دارم.
+				<p className="font-bold md:text-2xl">طراحی و توسعه وب‌سایت برای رشد کسب‌وکارها</p>
+				<p className="text-sm md:text-base mt-5 m-1 w-full max-w-3xl text-center">
+					من کیارش اقبالی هستم. به کسب‌وکارها کمک می‌کنم با وب‌سایت‌های حرفه‌ای، فروشگاه‌های اینترنتی و راهکارهای اختصاصی، حضور آنلاین مؤثرتری بسازند؛ از WordPress و WooCommerce تا React، Next.js و Node.js.
 				</p>
 				<InfoButton />
 			</div>
