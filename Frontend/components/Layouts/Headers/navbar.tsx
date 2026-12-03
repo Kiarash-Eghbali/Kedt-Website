@@ -12,6 +12,9 @@ function Navbar() {
 			<Link href="/about-me" className={`nav-link text-center text-gray-400 ${isDark ? "hover:text-white" : "hover:text-gray-800"} transition-all duration-300`}>
 				درباره من
 			</Link>
+			<Link href="/blog" className={`nav-link text-center text-gray-400 ${isDark ? "hover:text-white" : "hover:text-gray-800"} transition-all duration-300`}>
+				وبلاگ
+			</Link>
 			<Link href="/contact-me" className={`nav-link text-center text-gray-400 ${isDark ? "hover:text-white" : "hover:text-gray-800"} transition-all duration-300`}>
 				تماس با من
 			</Link>

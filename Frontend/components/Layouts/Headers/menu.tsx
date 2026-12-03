@@ -66,6 +66,7 @@ function Menu() {
 
 				<Link href="/" onClick={() => setIsOpen(false)}>خانه</Link>
 				<Link href={"/about-me"} onClick={() => setIsOpen(false)}>درباره من</Link>
+				<Link href={"/blog"} onClick={() => setIsOpen(false)}>وبلاگ</Link>
 				<Link href={"/contact-me"} onClick={() => setIsOpen(false)}>تماس با من</Link>
 			</div>
 		</>

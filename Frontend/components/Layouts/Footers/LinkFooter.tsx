@@ -21,6 +21,9 @@ function LinkFooter() {
 					>
 						درباره من
 					</Link>
+					<Link href={"/blog"} className={`md:text-md transition-all duration-150 ${isDark ? "text-[#777777] hover:text-white " : "text-gray-400 hover:text-black"}`}>
+						وبلاگ
+					</Link>
 					<Link
 						href={"/contact-me"}
 						className={`md:text-md  transition-all duration-150 ${isDark ? "text-[#777777] hover:text-white " : "text-gray-400 hover:text-black"} `}

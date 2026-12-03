@@ -1,0 +1,64 @@
+---
+title: "Next.js App Router چیست و چه زمانی از آن استفاده کنیم؟"
+description: "با مفهوم App Router در Next.js، ساختار پوشه‌ها، صفحات، Layoutها و تفاوت Server و Client Component آشنا شوید."
+date: "2026-12-03"
+category: "Frontend"
+tags: [Next.js, React, App Router, TypeScript]
+cover: "/blog/covers/nextjs.svg"
+featured: true
+published: true
+---
+
+## مقدمه
+
+Next.js یک فریم‌ورک مبتنی بر React است که ابزارهای لازم برای ساخت وب‌سایت‌ها و برنامه‌های وب را کنار هم قرار می‌دهد. یکی از بخش‌های مهم آن **App Router** است؛ روشی برای تعریف مسیرها و ساختار صفحات با استفاده از پوشه‌ها و فایل‌ها.
+
+## ساختار پایه App Router
+
+در App Router هر پوشه داخل مسیر `app` می‌تواند بخشی از آدرس سایت باشد. فایل `page.tsx` رابط کاربری آن مسیر را مشخص می‌کند.
+
+```text
+app/
+├── page.tsx
+├── about/
+│   └── page.tsx
+└── blog/
+    ├── page.tsx
+    └── [slug]/
+        └── page.tsx
+```
+
+برای نمونه، فایل `app/about/page.tsx` صفحه‌ای با آدرس `/about` ایجاد می‌کند.
+
+## Server Component و Client Component
+
+در App Router، کامپوننت‌ها به‌صورت پیش‌فرض Server Component هستند. وقتی به state، event handler یا APIهای مرورگر نیاز دارید، باید از Client Component استفاده کنید.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <button onClick={() => setCount((value) => value + 1)}>
+      تعداد کلیک: {count}
+    </button>
+  );
+}
+```
+
+بهتر است مرز Client Component را کوچک نگه دارید تا بخش‌های غیرتعاملی صفحه همچنان در سمت سرور رندر شوند.
+
+## چه زمانی App Router انتخاب مناسبی است؟
+
+- وقتی به مسیرهای تو در تو و Layoutهای مشترک نیاز دارید.
+- وقتی می‌خواهید بخشی از داده‌ها در سرور دریافت شوند.
+- وقتی مدیریت Metadata هر صفحه برای SEO اهمیت دارد.
+- وقتی ساختار پروژه قرار است در آینده گسترش پیدا کند.
+
+## جمع‌بندی
+
+App Router فقط راهی برای تعریف آدرس صفحات نیست؛ بخشی از معماری برنامه است. اگر از ابتدا مرز کامپوننت‌های سرور و کلاینت، ساختار مسیرها و مسئولیت هر بخش را مشخص کنید، توسعه و نگهداری پروژه ساده‌تر خواهد شد.
