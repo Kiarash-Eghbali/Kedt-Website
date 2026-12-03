@@ -19,3 +19,10 @@ Redesigned `/about-me` to feel like a distinctive personal developer profile rat
 - PostCSS parsing passed for `app/globals.css`.
 - Confirmed the profile image asset exists.
 - A full Next.js production build was not run because dependencies are not installed in this working environment.
+
+## Follow-up fix: learning timeline
+- Removed the directional arrow controls from the learning timeline.
+- Removed the mobile expand/collapse state that existed only to support those arrows.
+- Made each timeline description directly visible on mobile, so removing the arrows does not hide any content.
+- Kept the desktop layout and responsive styling.
+- Revalidated TSX syntax and CSS parsing successfully.

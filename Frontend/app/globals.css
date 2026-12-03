@@ -1957,16 +1957,6 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); }
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     box-shadow: 0 0 0 4px rgba(109,93,252,.13);
 }
-.about-timeline-toggle {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    background: linear-gradient(135deg, rgba(109,93,252,.13), rgba(34,184,207,.1));
-    color: var(--accent);
-}
 
 /* Responsive About */
 @media (max-width: 1000px) {
