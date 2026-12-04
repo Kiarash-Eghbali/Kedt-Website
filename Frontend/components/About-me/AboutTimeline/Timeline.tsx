@@ -1,27 +1,19 @@
-"use client";
-
-import { useThemeContext } from "@/contexts/ThemeContext";
 import TimelineInterface from "@/types/TimelineInterface";
 
 function Timeline({ year, title, content, className, classYear, classTitle, classContent }: TimelineInterface) {
-    const { isDark } = useThemeContext();
-
     return (
-        <div className={`timeline-card w-[95%] mx-auto flex md:w-[80%] items-center px-1 py-3 rounded-md flex-col ${isDark ? "bg-[#252525]" : "bg-[#eeeeee] border border-[#d1d1d1]"}`}>
-            <div className={`${className ? className : ""} self-start w-full flex items-center gap-3 px-1`}>
-                <div className={`px-2 py-3 pt-4 md:px-4 md:py-5 md:pt-6 flex ${isDark ? "bg-[#151515] rounded-md" : "bg-white rounded-md"} items-center justify-center`}>
-                    <span className={`${classYear ? classYear : ""} md:text-xl font-bold ${isDark ? "text-gray-100" : "text-[#252525]"}`}>{year}</span>
+        <div className={`timeline-card w-[95%] mx-auto flex md:w-[80%] items-center px-1 py-3 rounded-md flex-col ${className ?? ""}`}>
+            <div className="self-start w-full flex items-center gap-3 px-1">
+                <div className="timeline-year-badge px-2 py-3 pt-4 md:px-4 md:py-5 md:pt-6 flex items-center justify-center">
+                    <span className={`${classYear ?? ""} md:text-xl font-bold`}>{year}</span>
                 </div>
                 <div className="grid grid-cols-1 w-full">
-                    <h3 className={`${classTitle ? classTitle : ""} text-xs md:text-xl ${isDark ? "text-gray-300" : "text-[#111111]"}`}>{title}</h3>
-                    <h2 className={`${classContent ? classContent : ""} hidden md:inline-block md:h-20 lg:h-15 text-sm pt-2 ${isDark ? "text-[#9e9e9e]" : "text-gray-700"}`}>{content}</h2>
+                    <h3 className={`${classTitle ?? ""} text-xs md:text-xl`}>{title}</h3>
+                    <p className={`${classContent ?? ""} hidden md:block md:min-h-20 text-sm pt-2`}>{content}</p>
                 </div>
             </div>
-
             <div className="w-[90%] md:hidden">
-                <p className={`w-full px-1 mx-auto text-xs mt-2 ${classContent ? classContent : ""} ${isDark ? "text-[#9e9e9e]" : "text-gray-700"}`}>
-                    {content}
-                </p>
+                <p className={`w-full px-1 mx-auto text-xs mt-2 ${classContent ?? ""}`}>{content}</p>
             </div>
         </div>
     );

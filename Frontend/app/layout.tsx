@@ -4,12 +4,11 @@ import "./globals.css";
 import Header from "@/components/Layouts/Header";
 import Footer from "@/components/Layouts/Footer";
 import { ThemeProvider } from "@/contexts/ThemeContext";
-import { ToastContainer } from "react-toastify";
 import { MenuProvider } from "@/contexts/MenuContext";
 import Menu from "@/components/Layouts/Headers/menu";
 
 const vazirMatn = Vazirmatn({ subsets: ["arabic"], display: "swap", preload: true, adjustFontFallback: true });
-const poppins = Poppins({ subsets: ["latin"], display: "swap", variable: "--font-poppins", weight: ["500"] });
+const poppins = Poppins({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-poppins", weight: ["500"] });
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://kedt.ir"),
@@ -81,17 +80,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <html lang="fa" dir="rtl" className={`${vazirMatn.className} ${poppins.variable} h-full antialiased`} suppressHydrationWarning>
             <body className="site-shell" data-theme="light">
                 <ThemeProvider>
-                    <ToastContainer
-                        position="top-center"
-                        autoClose={3000}
-                        hideProgressBar={false}
-                        newestOnTop
-                        closeOnClick
-                        rtl={true}
-                        pauseOnFocusLoss
-                        draggable
-                        pauseOnHover
-                    />
                     <MenuProvider>
                         <Menu />
                         <Header />

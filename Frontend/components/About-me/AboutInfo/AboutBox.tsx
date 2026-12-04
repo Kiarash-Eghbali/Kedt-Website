@@ -60,6 +60,7 @@ function AboutBox() {
                             width={848}
                             height={1264}
                             priority
+                            unoptimized
                             sizes="(max-width: 767px) 210px, (max-width: 1100px) 250px, 300px"
                         />
                     </div>

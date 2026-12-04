@@ -1,5 +1,3 @@
-"use client";
-
 import Skill from "./Skill";
 import {
     SiHtml5, SiCss, SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiTailwindcss,

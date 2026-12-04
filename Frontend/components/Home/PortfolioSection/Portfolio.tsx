@@ -17,6 +17,7 @@ function Portfolio({ image, title, body, link, className, languages, classLang, 
 						height={320}
 						sizes="(max-width: 767px) 90vw, (max-width: 1023px) 42vw, 340px"
 						loading="lazy"
+						unoptimized
 						style={{ aspectRatio: "260/160" }} 
 						className="w-65 h-40 rounded-xl object-cover" 
 					/>

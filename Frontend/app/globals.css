@@ -2009,3 +2009,208 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); }
     .about-floating-card { animation: none !important; }
     .about-portrait-card:hover, .about-principle-card:hover { transform: none; }
 }
+
+
+/* KEDT Performance Pass — lightweight static rendering and mobile compositing */
+.hero-cta-primary,
+.hero-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-weight: 750;
+    text-decoration: none !important;
+}
+.hero-cta-primary {
+    color: #fff !important;
+    border: 1px solid transparent;
+    background: linear-gradient(115deg, var(--accent), #8b5cf6 55%, var(--accent-2));
+    box-shadow: 0 8px 20px rgba(109,93,252,.16);
+}
+.hero-cta-secondary {
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--surface-strong), var(--surface));
+}
+.hero-cta-primary:hover, .hero-cta-secondary:hover { transform: translateY(-2px); }
+.timeline-year-badge {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(109,93,252,.16), rgba(34,184,207,.12));
+    color: var(--text);
+}
+body.site-shell[data-theme="dark"] .skill-icon-wrap { background: rgba(255,255,255,.07); }
+body.site-shell[data-theme="light"] .skill-icon-wrap { background: rgba(23,35,72,.055); }
+
+/* Defer painting of long below-the-fold sections until they approach the viewport. */
+.services-section,
+.portfolio-section,
+.skills-section,
+.project-cta-section,
+.about-approach-section,
+.about-page-redesigned .timeline-section,
+.about-page-redesigned .skills-section,
+.site-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 620px;
+}
+
+@media (max-width: 767px) {
+    /* Backdrop filters and large blurred layers are expensive on many mobile GPUs. */
+    body.site-shell { --glass-blur: 0px; }
+    .glass-panel,
+    .glass-card,
+    .site-header,
+    .site-footer,
+    .mobile-menu,
+    .stat-card,
+    .timeline-card,
+    .faq-card,
+    .contact-chip,
+    .contact-copy,
+    .skill-grid,
+    .feedback-panel,
+    .about-copy,
+    .about-profile,
+    .blog-hero,
+    .blog-toolbar,
+    .blog-category-pill,
+    .blog-featured-pill,
+    .blog-article-header,
+    .blog-toc,
+    .blog-author-card,
+    .blog-article-main,
+    .skill-group-card,
+    .about-portrait-card,
+    .about-floating-card {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    body.site-shell::before {
+        position: absolute;
+        inset: 0 0 auto;
+        min-height: 100%;
+        background: linear-gradient(145deg, #f3f6ff, #f9fbff 52%, #e9efff);
+    }
+    body.site-shell[data-theme="dark"]::before {
+        background: linear-gradient(145deg, #080d1b, #10182d 55%, #0b1224);
+    }
+    .hero-section::before,
+    .hero-section::after { display: none !important; }
+    .hero-section { background-size: 40px 40px; }
+    .hero-card { box-shadow: 0 12px 30px rgba(35,45,95,.1); }
+    .about-floating-card { animation: none !important; }
+    .about-portrait-card { transform: none !important; box-shadow: 0 14px 34px rgba(10,18,48,.16); }
+    .glass-card,
+    .service-card,
+    .portfolio-card,
+    .skill-group-card,
+    .about-principle-card,
+    .faq-card,
+    .blog-card,
+    .contact-primary-link,
+    .contact-encourage-button {
+        transition: none !important;
+    }
+    .glass-card:hover,
+    .service-card:hover,
+    .portfolio-card:hover,
+    .skill-group-card:hover,
+    .about-principle-card:hover,
+    .faq-card:hover,
+    .blog-card:hover {
+        transform: none !important;
+        box-shadow: var(--shadow) !important;
+    }
+    .site-header { box-shadow: 0 6px 20px rgba(35,45,95,.08); }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .glass-card:hover,
+    .service-card:hover,
+    .portfolio-card:hover,
+    .skill-group-card:hover,
+    .about-principle-card:hover,
+    .faq-card:hover,
+    .blog-card:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-card .animate-pulse { animation: none !important; }
+}
+
+/* Keep the visual language while lowering GPU cost on desktop as well. */
+body.site-shell { --glass-blur: 14px; }
+.glass-panel,
+.glass-card,
+.site-header,
+.site-footer,
+.mobile-menu,
+.stat-card,
+.timeline-card,
+.faq-card,
+.contact-chip,
+.contact-copy,
+.skill-grid,
+.feedback-panel,
+.about-copy,
+.about-profile {
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    backdrop-filter: blur(14px) saturate(135%);
+}
+.hero-card {
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+}
+.about-portrait-card {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+.about-floating-card {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+.hero-section::before,
+.hero-section::after {
+    filter: none;
+    background: radial-gradient(circle, rgba(109,93,252,.28) 0%, rgba(109,93,252,.08) 42%, transparent 72%);
+}
+.hero-section::after {
+    background: radial-gradient(circle, rgba(34,184,207,.24) 0%, rgba(34,184,207,.07) 42%, transparent 72%);
+}
+
+@media (max-width: 767px) {
+    .glass-panel,
+    .glass-card,
+    .site-header,
+    .site-footer,
+    .mobile-menu,
+    .stat-card,
+    .timeline-card,
+    .faq-card,
+    .contact-chip,
+    .contact-copy,
+    .skill-grid,
+    .feedback-panel,
+    .about-copy,
+    .about-profile,
+    .blog-hero,
+    .blog-toolbar,
+    .blog-category-pill,
+    .blog-featured-pill,
+    .blog-article-header,
+    .blog-toc,
+    .blog-author-card,
+    .blog-article-main,
+    .skill-group-card,
+    .about-portrait-card,
+    .about-floating-card,
+    .hero-card {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+}

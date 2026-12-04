@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import BlogExplorer from "@/components/Blog/BlogExplorer";
 import { getAllPosts } from "@/lib/blog/posts";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
     title: "وبلاگ",
     description: "مقاله‌های کاربردی KEDT درباره Node.js، Express.js، طراحی REST API، React، Next.js، پایگاه داده، WordPress و SEO.",

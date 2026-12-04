@@ -6,6 +6,8 @@ import BlogArticleActions from "@/components/Blog/BlogArticleActions";
 import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/blog/posts";
 import { renderMdx } from "@/lib/blog/render-mdx";
 
+export const dynamic = "force-static";
+
 interface Props { params: Promise<{ slug: string }>; }
 
 export const dynamicParams = false;

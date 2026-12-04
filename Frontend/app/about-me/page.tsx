@@ -4,6 +4,8 @@ import AboutApproach from "@/components/About-me/AboutApproach/AboutApproach";
 import AboutTimelineBox from "@/components/About-me/AboutTimeline/AboutTimelineBox";
 import AboutSkill from "@/components/About-me/AboutSkill/AboutSkill";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
     title: "درباره کیارش اقبالی",
     description: "با کیارش اقبالی، سازنده KEDT و توسعه‌دهنده وب آشنا شوید؛ از رویکرد کاری و مسیر یادگیری تا مهارت‌های فرانت‌اند، بک‌اند و فروشگاه اینترنتی.",

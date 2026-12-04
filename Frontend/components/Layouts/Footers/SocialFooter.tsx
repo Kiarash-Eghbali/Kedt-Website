@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithubSquare, faLinkedin, faTelegram } from "@fortawesome/free-brands-svg-icons";

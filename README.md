@@ -1,12 +1,11 @@
 # KEDT Website
 
-وب‌سایت شخصی کیارش اقبالی با Next.js، React، TypeScript و Express.js. نسخه حاضر علاوه بر پورتفولیو و وبلاگ MDX، آمار بازدید و واکنش‌های مشترک را با Neon PostgreSQL ذخیره می‌کند.
+وب‌سایت شخصی کیارش اقبالی با Next.js، React، TypeScript و Tailwind CSS. فرانت‌اند شامل صفحه اصلی، پورتفولیو، صفحه درباره من، تماس و وبلاگ MDX است.
 
 ## ساختار پروژه
 
-- `Frontend/`: وب‌سایت Next.js و رابط کاربری
-- `Backend/`: API مبتنی بر Express.js برای بازدیدها و لایک/دیسلایک
-- `Backend/src/migrations/001_reactions.sql`: ساختار جدول و ایندکس‌های دیتابیس
+- `Frontend/`: وب‌سایت Next.js
+- `Backend/`: API مستقل Express.js و Neon PostgreSQL برای قابلیت واکنش‌ها؛ در نسخه فعلی فرانت‌اند برای رندر صفحات به آن وابسته نیست.
 
 ## اجرای فرانت‌اند
 
@@ -16,68 +15,35 @@ npm ci
 npm run dev
 ```
 
-برای ساخت نسخه Production:
+برای ساخت Production:
 
 ```bash
 npm run build
 npm run start
 ```
 
-متغیر `NEXT_PUBLIC_API_URL` باید Origin بک‌اند مستقرشده را بدون اسلش انتهایی نشان دهد. برای اجرای محلی، نمونه آن در `Frontend/.env.example` قرار دارد.
+صفحات عمومی فرانت‌اند از محتوای محلی استفاده می‌کنند و به درخواست API یا اتصال دیتابیس در زمان بارگذاری اولیه وابسته نیستند. مسیرهای اصلی به‌صورت استاتیک در زمان Build تولید می‌شوند.
 
-## اجرای بک‌اند
+## بهینه‌سازی عملکرد
 
-```bash
-cd Backend
-npm install
-cp .env.example .env
-npm run server
-```
+- کاهش افکت‌های `backdrop-filter` و blur روی موبایل برای کاهش فشار GPU
+- حذف ToastContainer سراسری و کد قدیمی واکنش‌ها از باندل فرانت‌اند
+- تبدیل بخش‌های ایستا به Server Components برای کاهش JavaScript سمت مرورگر
+- تولید استاتیک صفحه‌های اصلی، درباره من، تماس و وبلاگ
+- ارائه مستقیم تصاویر محلی کوچک بدون درخواست به Image Optimization endpoint
+- تعویق رندر بصری بخش‌های پایین صفحه با `content-visibility`
 
-متغیرهای لازم در `Backend/.env.example` توضیح داده شده‌اند. `DATABASE_URL` باید رشته اتصال pooled دیتابیس Neon و `IP_HASH_SECRET` باید یک راز تصادفی طولانی باشد.
+## Backend مستقل
+
+Backend فقط در صورت نیاز به API واکنش‌ها لازم است. برای راه‌اندازی آن، راهنمای `Backend/README.md` را دنبال کنید. فرانت‌اند فعلی هنگام باز شدن صفحات عمومی این سرویس را فراخوانی نمی‌کند.
 
 ## استقرار روی Vercel
 
-### Backend
-
-- Root Directory: `Backend`
-- Neon را از Vercel Marketplace به پروژه Backend متصل کنید.
-- متغیرهای `DATABASE_URL`، `IP_HASH_SECRET` و `CORS_ORIGINS` را در محیط Production تنظیم کنید.
-- `CORS_ORIGINS` برای دامنه اصلی: `https://kedt.ir,https://www.kedt.ir`
-- پس از تنظیم متغیرها، Backend را Redeploy کنید.
-
-### Frontend
-
-- Root Directory: `Frontend`
-- متغیر `NEXT_PUBLIC_API_URL` را روی آدرس Backend Vercel تنظیم کنید؛ برای نمونه `https://kedt-website-qleu-mu.vercel.app`.
-- پس از تغییر متغیر، Frontend را Redeploy کنید.
-
-### بررسی سلامت API
-
-مسیر زیر باید پاسخ JSON با `status: "ok"` و `database: "connected"` برگرداند:
-
-```text
-https://<backend-vercel-domain>/health
-```
-
-## دیتابیس و حریم خصوصی
-
-- همه کاربران از یک دیتابیس PostgreSQL مشترک استفاده می‌کنند.
-- جدول `reactions` باید یک‌بار پیش از انتشار با اجرای `Backend/src/migrations/001_reactions.sql` در Neon SQL Editor ایجاد شود؛ API هنگام درخواست کاربران DDL اجرا نمی‌کند.
-- IP خام بازدیدکنندگان ذخیره نمی‌شود؛ مقدار آن با HMAC-SHA256 و `IP_HASH_SECRET` به شناسه هش‌شده تبدیل می‌شود.
-- محدودیت رأی بر اساس IP هش‌شده است؛ بنابراین کاربران پشت یک IP عمومی مشترک ممکن است یک هویت رأی داشته باشند.
-- اطلاعات قبلی MongoDB به‌صورت خودکار منتقل نمی‌شود. دیتابیس قدیمی را تا زمان تصمیم درباره انتقال آمار تاریخی حذف نکنید.
-- Vercel Functions فایل‌سیستم پایدار برای SQLite محلی ارائه نمی‌کنند؛ دیتابیس مشترک باید سرویس ذخیره‌سازی خارجی و پایدار داشته باشد.
-
-## API
-
-- `GET /health`: بررسی اتصال دیتابیس و آماده بودن API
-- `GET /reaction`: ثبت بازدید یکتا و دریافت تعداد بازدید، لایک و دیسلایک
-- `POST /reaction/like`: ثبت لایک یکتا
-- `POST /reaction/dislike`: ثبت دیسلایک یکتا
+- Frontend Root Directory: `Frontend`
+- Backend Root Directory (فقط در صورت استفاده از API): `Backend`
+- برای Frontend فعلی نیازی به `NEXT_PUBLIC_API_URL` نیست.
 
 ## امنیت
 
 - فایل‌های `.env` و مقادیر محرمانه را به Git اضافه نکنید.
-- از `IP_HASH_SECRET` تصادفی و محرمانه استفاده کنید.
-- برای اتصال سرورلس، از رشته اتصال pooled ارائه‌شده توسط Neon استفاده کنید.
+- کلیدهای دیتابیس و secretها را فقط در Environment Variables سرویس مربوطه قرار دهید.

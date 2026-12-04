@@ -1,4 +1,3 @@
-"use client";
 import Link from "next/link";
 import Image from "next/image";
 import logo from "@/public/kedt-logo.webp";
@@ -21,6 +20,7 @@ function Header() {
 						height={logo.height}
 						priority
 						className="site-brand-logo"
+						unoptimized
 						sizes="(max-width: 768px) 132px, 170px"
 					/>
 				</Link>
