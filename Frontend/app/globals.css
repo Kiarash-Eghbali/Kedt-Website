@@ -2214,3 +2214,330 @@ body.site-shell { --glass-blur: 14px; }
         backdrop-filter: none !important;
     }
 }
+
+/* KEDT responsive refinement — layout-only overrides for Home and Contact.
+   No copy, assets, colors, typography system, or component order is changed. */
+.home-page,
+.contact-page {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.home-page > section,
+.contact-page > section,
+.home-page .contact-layout-grid,
+.contact-page .contact-layout-grid,
+.home-page .contact-content-stack,
+.contact-page .contact-content-stack,
+.home-page .contact-side-stack,
+.contact-page .contact-side-stack {
+    min-width: 0;
+    max-width: 100%;
+}
+.home-page img,
+.contact-page img {
+    max-width: 100%;
+    height: auto;
+}
+.services-section,
+.portfolio-section,
+.skills-section,
+.project-cta-section,
+.contact-section,
+.faq-list {
+    min-width: 0;
+    max-width: 100%;
+}
+.services-section > section,
+.portfolio-section > section,
+.project-service-grid,
+.project-process,
+.contact-layout-grid,
+.contact-detail-grid,
+.contact-mini-grid {
+    min-width: 0;
+}
+.service-card,
+.portfolio-card,
+.project-service-card,
+.contact-story-card,
+.contact-checklist-card,
+.contact-projects-card,
+.contact-process-card,
+.contact-primary-cta,
+.contact-encourage-card,
+.faq-card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Mid-size laptops and tablets: avoid squeezing four service cards into one row. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+    .services-section > section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+    .service-card {
+        min-height: 250px;
+    }
+}
+
+/* Tablet portrait / landscape: use the available width more efficiently. */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .home-page {
+        width: min(calc(100% - 32px), var(--page-width)) !important;
+    }
+    .services-section > section,
+    .portfolio-section > section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+    .service-card,
+    .portfolio-card {
+        min-width: 0;
+    }
+    .contact-section {
+        width: 95% !important;
+    }
+    .contact-mini-grid,
+    .contact-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .contact-mini-grid article,
+    .contact-checklist-card,
+    .contact-projects-card {
+        min-width: 0;
+    }
+}
+
+/* Phones and compact tablets: prevent grid/flex children from forcing overflow. */
+@media (max-width: 767px) {
+    .home-page,
+    .contact-page {
+        width: min(calc(100% - 24px), var(--page-width)) !important;
+        padding-inline: 0 !important;
+    }
+    .hero-section,
+    .hero-card,
+    .services-section,
+    .portfolio-section,
+    .skills-section,
+    .project-cta-section,
+    .contact-section,
+    .contact-page-hero,
+    .contact-layout-grid,
+    .faq-list {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .hero-card {
+        width: 100%;
+    }
+    .hero-card h1 {
+        max-width: 100%;
+        overflow-wrap: normal;
+    }
+    .hero-actions {
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .hero-actions > a,
+    .hero-actions > button {
+        min-width: 0;
+        flex: 1 1 125px;
+    }
+    .services-section > section,
+    .portfolio-section > section,
+    .project-service-grid,
+    .project-process,
+    .contact-layout-grid,
+    .contact-detail-grid,
+    .contact-mini-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    .service-card,
+    .portfolio-card,
+    .project-service-card {
+        width: 100% !important;
+        min-width: 0;
+        margin-inline: 0 !important;
+    }
+    .portfolio-card > div,
+    .portfolio-card p,
+    .portfolio-card h3,
+    .project-service-card > * {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+    .contact-section {
+        width: 100% !important;
+    }
+    .contact-primary-link {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        flex-wrap: wrap;
+        overflow-wrap: anywhere;
+    }
+    .contact-primary-link > span {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        text-align: center;
+    }
+    .contact-social-card,
+    .contact-social-content,
+    .contact-social-label {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .contact-social-label {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+    .contact-primary-meta > div {
+        min-width: 0;
+        flex-wrap: wrap;
+        overflow-wrap: anywhere;
+    }
+    .contact-process-step {
+        min-width: 0;
+        align-items: flex-start;
+    }
+    .contact-process-step > div {
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow-wrap: anywhere;
+    }
+    .contact-project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-width: 0;
+    }
+    .contact-project-tags span,
+    .contact-hero-chips span {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .faq-card {
+        width: 100% !important;
+        padding: 16px !important;
+    }
+    .faq-card > div,
+    .faq-card > div > div,
+    .faq-card h3 {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .faq-card h3 {
+        overflow-wrap: anywhere;
+        line-height: 1.9;
+    }
+}
+
+/* Small phones: keep contact actions and headings readable without changing style. */
+@media (max-width: 480px) {
+    .page-main {
+        width: calc(100% - 20px) !important;
+    }
+    .home-page,
+    .contact-page {
+        width: calc(100% - 20px) !important;
+    }
+    .hero-card {
+        padding: 25px 14px !important;
+        border-radius: 22px;
+    }
+    .hero-card p {
+        overflow-wrap: anywhere;
+    }
+    .contact-page-hero {
+        padding: 20px 13px;
+        border-radius: 20px;
+    }
+    .contact-story-card,
+    .contact-checklist-card,
+    .contact-projects-card,
+    .contact-process-card,
+    .contact-primary-cta,
+    .contact-encourage-card {
+        padding: 15px;
+        border-radius: 18px;
+    }
+    .contact-primary-link {
+        gap: 8px;
+        padding-inline: 10px;
+        font-size: .78rem;
+    }
+    .contact-primary-link > span {
+        font-size: .76rem;
+    }
+    .contact-social-card {
+        gap: 9px;
+        padding: 12px !important;
+    }
+    .contact-social-label {
+        font-size: .82rem;
+    }
+    .contact-social-hint {
+        font-size: .67rem;
+    }
+    .faq-card {
+        padding: 14px !important;
+    }
+}
+
+/* Very narrow screens and browser split-screen layouts. */
+@media (max-width: 360px) {
+    .page-main,
+    .home-page,
+    .contact-page {
+        width: calc(100% - 16px) !important;
+    }
+    .hero-card h1 {
+        font-size: clamp(1.3rem, 7vw, 1.55rem) !important;
+        letter-spacing: -.045em;
+    }
+    .hero-card p {
+        font-size: .82rem;
+    }
+    .hero-actions > a,
+    .hero-actions > button {
+        flex-basis: 100%;
+        width: 100%;
+    }
+    .contact-primary-link {
+        justify-content: center;
+        font-size: .73rem;
+    }
+    .contact-primary-link > span {
+        font-size: .72rem;
+    }
+    .contact-social-icon {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+    }
+    .contact-social-card {
+        gap: 8px;
+    }
+}
+
+/* Short landscape phones: avoid a viewport-height hero that clips content. */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+    .hero-section {
+        min-height: auto;
+        padding-top: 100px !important;
+        padding-bottom: 28px !important;
+    }
+    .hero-card {
+        padding-block: 22px !important;
+    }
+}
